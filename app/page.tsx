@@ -51,7 +51,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-10 max-w-3xl w-full">
 
-            <article className="min-h-52 sm:min-h-64 rounded-3xl bg-shade-3 p-6 sm:p-8 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-x-3 hover:-translate-y-3 hover:-rotate-2">
+            <article className="min-h-52 sm:min-h-64 rounded-3xl bg-shade-3 p-6 sm:p-8 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-x-4 hover:-translate-y-4 hover:-rotate-3">
               <span className="text-4xl sm:text-5xl font-black">1</span>
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold">Create</h3>
@@ -59,7 +59,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="min-h-52 sm:min-h-64 rounded-3xl bg-shade-2 p-6 sm:p-8 text-shade-1 flex flex-col justify-between sm:translate-y-10 transition-all duration-300 ease-out hover:translate-x-3 hover:-translate-y-3 hover:rotate-2">
+            <article className="min-h-52 sm:min-h-64 rounded-3xl bg-shade-2 p-6 sm:p-8 text-shade-1 flex flex-col justify-between  transition-all duration-300 ease-out hover:translate-x-4 hover:-translate-y-4 hover:rotate-3">
               <span className="text-4xl sm:text-5xl font-black">2</span>
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold">Hunt</h3>
@@ -67,7 +67,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="min-h-52 sm:min-h-64 rounded-3xl bg-shade-2 p-6 sm:p-8 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-x-3 hover:translate-y-3 hover:-rotate-2">
+            <article className="min-h-52 sm:min-h-64 rounded-3xl bg-shade-2 p-6 sm:p-8 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-x-4 hover:translate-y-4 hover:-rotate-3">
               <span className="text-4xl sm:text-5xl font-black">3</span>
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold">Upgrade</h3>
@@ -75,7 +75,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="min-h-52 sm:min-h-64 rounded-3xl bg-shade-3 p-6 sm:p-8 text-shade-1 flex flex-col justify-between sm:translate-y-10 transition-all duration-300 ease-out hover:translate-x-3 hover:-translate-y-3 hover:rotate-2">
+            <article className="min-h-52 sm:min-h-64 rounded-3xl bg-shade-3 p-6 sm:p-8 text-shade-1 flex flex-col justify-between  transition-all duration-300 ease-out hover:translate-x-4 -hover:translate-y-4 hover:rotate-3">
               <span className="text-4xl sm:text-5xl font-black">4</span>
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold">Ship</h3>
