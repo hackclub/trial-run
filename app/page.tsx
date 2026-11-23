@@ -1,18 +1,29 @@
+'use client'
+
 import { ChevronsDown } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 
 export default function Home() {
+  const { scrollYProgress } = useScroll();
+
+
+  const leftX = useTransform(scrollYProgress, [0, 0.5], [0, -100]);
+  const rightX = useTransform(scrollYProgress, [0, 0.5], [0, 100]);
+
   return (
     <>
       <main className="min-h-screen bg-shade-1 flex flex-col items-center">
-        <img
+        <motion.img
           src="/graphic-1.png"
           alt=""
+          style={{ x: leftX }}
           className="fixed max-h-screen min-h-0 w-auto object-contain -left-10 top-0 drop-shadow-xl drop-shadow-shade-3"
         />
-        <img
+        <motion.img
           src="/graphic-2.png"
           alt=""
+          style={{ x: rightX }}
           className="fixed max-h-screen min-h-0 w-auto object-contain -right-10 top-0 drop-shadow-xl drop-shadow-shade-2"
         />
         <section className="min-h-screen flex flex-col w-full items-center justify-between px-10 py-20" id="home">
