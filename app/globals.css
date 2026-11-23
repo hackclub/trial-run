@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --shade-1: #c6e1ff;
+  --shade-1: #eff7ff;
   --shade-2: #00478a;
   --shade-3: #d30046;
 }
@@ -11,4 +11,9 @@
   --color-shade-2: var(--shade-2);
   --color-shade-3: var(--shade-3);
   --font-sans: var(--font-irish-grover), cursive, sans-serif;
+}
+
+body,
+html {
+  scroll-behavior: smooth;
 }
