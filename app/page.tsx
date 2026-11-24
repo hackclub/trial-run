@@ -3,6 +3,7 @@
 import { ChevronsDown, ChevronsUp } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 
+
 export default function Home() {
   const { scrollYProgress } = useScroll();
 

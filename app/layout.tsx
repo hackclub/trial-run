@@ -11,7 +11,19 @@ const irishGrover = Irish_Grover({
 
 export const metadata: Metadata = {
   title: "trial run",
-  description: "hackclub - trial run",
+  description: "Hack Club - trial run",
+  openGraph: {
+    title: 'trial run',
+    description: 'Hack Club trial-run ysws.',
+    images: [
+      {
+        url: '/trial-run-logo.png',
+        width: 512,
+        height: 512,
+        alt: 'Trial Run ysws',
+      },
+    ],
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
