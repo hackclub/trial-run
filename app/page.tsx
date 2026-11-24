@@ -213,7 +213,7 @@ export default function Home() {
           <div className="flex flex-col items-center gap-2">
 
             <a className="text-shade-3 text-lg hover:-translate-y-1 transition-transform" href="https://hackclub.enterprise.slack.com/archives/ ">Join the slack channel</a>
-            <h2 className="text-shade-2 text-xs max-w-[50%] text-center">fun fact: the whle site is made with 3 colors. even the logo</h2>
+            <h2 className="text-shade-2 text-xs max-w-[50%] text-center">fun fact: the whole site is made with 3 colors. even the logo</h2>
           </div>
         </footer>
       </main>
