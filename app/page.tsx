@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronsDown } from "lucide-react";
+import { ChevronsDown, ChevronsUp } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 
 export default function Home() {
@@ -33,7 +33,7 @@ export default function Home() {
           style={{ x: rightX }}
           className="pointer-events-none select-none hidden sm:block fixed z-100 max-h-screen max-w-[30vw] w-auto object-contain -right-10 top-0 drop-shadow-xl drop-shadow-shade-2"
         />
-        <section className="relative z-20 min-h-screen flex flex-col w-full items-center justify-between px-4 sm:px-10 py-12 sm:py-20" id="home">
+        <section className="relative z-20 min-h-screen flex flex-col w-full items-center justify-between space-y-3 px-4 sm:px-10 py-12 sm:py-20" id="home">
 
           <a className="text-shade-2 text-2xl sm:text-4xl decoration-none hover:text-shadow-xs hover:text-shadow-shade-3" href="https://hackclub.com">Hack Club</a>
           <div className="flex flex-col gap-2 sm:gap-4 items-center w-full leading-none select-none">
@@ -41,10 +41,18 @@ export default function Home() {
             <h1 className="text-[clamp(4rem,20vw,10rem)] text-shade-2 text-shadow-lg text-shadow-shade-3 sm:ml-36">Run</h1>
             <h2 className="text-lg sm:text-[2rem] text-shade-3 font-light max-w-[85%] sm:max-w-[50%] text-center mt-4">Build a 3-color site, gather tweaks, upgrade and ship to get prizes!</h2>
           </div>
+          <a
+            href="https://rsvp.soon.it/trial-run"
+            rel="noopener"
+            target="_blank"
+            className="p-4 text-[clamp(1.5rem,7vw,2rem)] rounded-2xl hover:-translate-y-3 transition-transform bg-shade-2 text-shade-1"
+          >
+            RSVP now!!
+          </a>
           <a href="#how-it-works">
             <ChevronsDown
               size={48}
-              className="text-shade-2 hover:drop-shadow-sm hover:drop-shadow-shade-2 transition cursor-pointer animate-bounce"
+              className="text-shade-2 hover:drop-shadow-sm hover:drop-shadow-shade-2 transition cursor-pointer animate-bounce mt-4"
             />
           </a>
         </section>
@@ -178,6 +186,13 @@ export default function Home() {
             className="p-4 text-[clamp(1.5rem,7vw,2rem)] rounded-2xl hover:-translate-y-3 transition-transform bg-shade-2 text-shade-1"
           >
             RSVP now!!
+          </a>
+
+          <a href="#home">
+            <ChevronsUp
+              size={28}
+              className="text-shade-2 hover:drop-shadow-sm hover:drop-shadow-shade-2 transition cursor-pointer animate-bounce"
+            />
           </a>
 
         </section>
