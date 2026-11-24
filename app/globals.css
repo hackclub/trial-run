@@ -24,3 +24,9 @@ html {
   filter: url(#duotone-filter);
   transition: opacity 300ms ease;
 }
+
+@media (max-width: 639px) {
+  .mobile-edge-graphic {
+    transform: none !important;
+  }
+}

@@ -11,12 +11,12 @@ export default function Home() {
   const leftX = useTransform(
     scrollYProgress,
     [0, 0.5, 1, 1.5],
-    [0, -50, -100, 1.5]
+    ["0%", "-20%", "-40%", "-60%"]
   );
   const rightX = useTransform(
     scrollYProgress,
     [0, 0.5, 1, 1.5],
-    [0, 50, 100, 150],
+    ["0%", "20%", "40%", "60%"],
   );
 
   return (
@@ -26,21 +26,21 @@ export default function Home() {
           src="/graphic-1.png"
           alt=""
           style={{ x: leftX }}
-          className="pointer-events-none select-none hidden sm:block fixed z-100 max-h-screen h-screen max-w-[30vw] w-auto -left-10 top-0 drop-shadow-xl drop-shadow-shade-3"
+          className="mobile-edge-graphic pointer-events-none select-none fixed z-50 sm:z-100 h-[100vw] w-[20vw] max-w-none object-fill rotate-90 left-1/2 -ml-[10vw] -top-[40vw] sm:rotate-0 sm:ml-0 sm:-left-10 sm:top-0 sm:h-screen sm:max-h-screen sm:w-auto sm:max-w-[30vw] sm:object-contain drop-shadow-xl drop-shadow-shade-3"
         />
         <motion.img
           src="/graphic-2.png"
           alt=""
           style={{ x: rightX }}
-          className="pointer-events-none select-none hidden sm:block fixed z-100 max-h-screen h-screen max-w-[30vw] w-auto -right-10 top-0 drop-shadow-xl drop-shadow-shade-2"
+          className="mobile-edge-graphic pointer-events-none select-none fixed z-50 sm:z-100 h-[100vw] w-[20vw] max-w-none object-fill rotate-90 left-1/2 -ml-[10vw] -bottom-[40vw] sm:rotate-0 sm:ml-0 sm:left-auto sm:-right-10 sm:bottom-auto sm:top-0 sm:h-screen sm:max-h-screen sm:w-auto sm:max-w-[30vw] sm:object-contain drop-shadow-xl drop-shadow-shade-2"
         />
-        <section className="relative z-20 min-h-screen flex flex-col w-full items-center justify-between space-y-3 px-4 sm:px-10 py-12 sm:py-20" id="home">
+        <section className="relative z-20 mt-12 sm:mt-0 min-h-screen flex flex-col w-full items-center justify-center gap-5 sm:justify-between sm:gap-0 sm:space-y-3 px-4 sm:px-10 py-12 sm:py-20" id="home">
 
           <a className="text-shade-2 text-2xl sm:text-4xl decoration-none hover:text-shadow-xs hover:text-shadow-shade-3" href="https://hackclub.com">Hack Club</a>
-          <div className="flex flex-col gap-2 sm:gap-4 items-center w-full leading-none select-none">
+          <div className="flex flex-col gap-1 sm:gap-4 items-center w-full leading-none select-none">
             <h1 className="text-[clamp(5rem,24vw,12rem)] text-shade-3 text-shadow-lg text-shadow-shade-2">Trial</h1>
             <h1 className="text-[clamp(4rem,20vw,10rem)] text-shade-2 text-shadow-lg text-shadow-shade-3 sm:ml-36">Run</h1>
-            <h2 className="text-lg sm:text-[2rem] text-shade-3 font-light max-w-[85%] sm:max-w-[50%] text-center mt-4">Build a 3-color site, gather tweaks, upgrade and ship to get prizes!</h2>
+            <h2 className="text-lg sm:text-[2rem] text-shade-3 font-light max-w-[85%] sm:max-w-[50%] text-center mt-2 sm:mt-4">Build a 3-color site, gather tweaks, upgrade and ship to get prizes!</h2>
           </div>
           <a
             href="https://rsvp.soon.it/trial-run"
@@ -197,7 +197,7 @@ export default function Home() {
           </a>
 
         </section>
-        <footer className="w-full border-t border-shade-2 bg-shade-1 flex flex-col sm:flex-row items-center justify-between gap-8 sm:gap-4 px-4 sm:px-8 lg:px-[12%] py-8">
+        <footer className="mb-8 sm:mb-0 w-full border-t border-shade-2 bg-shade-1 flex flex-col sm:flex-row items-center justify-between gap-8 sm:gap-4 px-4 sm:px-8 lg:px-[12%] py-8">
           <div className="flex flex-col items-center gap-2">
             <h2 className="text-shade-2 text-xl">TrialRun YSWS</h2>
             <img src="/trial-run-logo.png" className="h-12 w-12 sm:h-15 sm:w-15" alt="" />
