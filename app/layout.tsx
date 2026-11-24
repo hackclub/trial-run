@@ -15,14 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'trial run',
     description: 'Hack Club trial-run ysws.',
-    images: [
-      {
-        url: '/trial-run-logo.png',
-        width: 512,
-        height: 512,
-        alt: 'Trial Run ysws',
-      },
-    ],
+    images: "/trial-run-logo.png"
   }
 };
 
