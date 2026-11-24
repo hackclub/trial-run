@@ -17,3 +17,9 @@ body,
 html {
   scroll-behavior: smooth;
 }
+
+
+.duotone {
+  filter: url(#duotone-filter);
+  transition: opacity 300ms ease;
+}

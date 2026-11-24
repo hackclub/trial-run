@@ -10,8 +10,8 @@ const irishGrover = Irish_Grover({
 });
 
 export const metadata: Metadata = {
-  title: "triple run",
-  description: "hackclub - triple run",
+  title: "trial run",
+  description: "hackclub - trial run",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -20,7 +20,41 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${irishGrover.className} ${irishGrover.variable} h-full antialiased`}
     >
-      <body className="min-h-full scroll-smooth">{children}</body>
+      <body className="min-h-full scroll-smooth">
+        {children}
+        <svg
+          width="1"
+          height="1"
+          style={{ position: "absolute", overflow: "hidden" }}
+          aria-hidden="true"
+        >
+          <defs>
+            <filter
+              id="duotone-filter"
+              colorInterpolationFilters="sRGB"
+              x="-10%"
+              y="-10%"
+              width="120%"
+              height="120%"
+            >
+              <feColorMatrix
+                type="matrix"
+                values="
+                  0.299 0.587 0.114 0 0
+                  0.299 0.587 0.114 0 0
+                  0.299 0.587 0.114 0 0
+                  0 0 0 1 0
+                "
+              />
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0 0.937" />
+                <feFuncG type="table" tableValues="0.278 0.969" />
+                <feFuncB type="table" tableValues="0.541 1" />
+              </feComponentTransfer>
+            </filter>
+          </defs>
+        </svg>
+      </body>
     </html>
   );
 }
