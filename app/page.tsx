@@ -159,7 +159,7 @@ export default function Home() {
                 <img src="/playdate.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
-              <p className="mt-2 text-sm sm:text-base">Keychron Q6 ultra - An awesome keyboard. My personal choice!</p>
+              <p className="mt-2 text-sm sm:text-base">Playdate console - A 1 bit gaming handheld!</p>
             </article>
           </div>
           <h2 className="text-shade-2 text-xl">And a lot more coming up!!</h2>
