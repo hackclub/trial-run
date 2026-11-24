@@ -26,13 +26,13 @@ export default function Home() {
           src="/graphic-1.png"
           alt=""
           style={{ x: leftX }}
-          className="pointer-events-none select-none hidden sm:block fixed z-100 max-h-screen max-w-[30vw] w-auto object-contain -left-10 top-0 drop-shadow-xl drop-shadow-shade-3"
+          className="pointer-events-none select-none hidden sm:block fixed z-100 max-h-screen h-screen max-w-[30vw] w-auto -left-10 top-0 drop-shadow-xl drop-shadow-shade-3"
         />
         <motion.img
           src="/graphic-2.png"
           alt=""
           style={{ x: rightX }}
-          className="pointer-events-none select-none hidden sm:block fixed z-100 max-h-screen max-w-[30vw] w-auto object-contain -right-10 top-0 drop-shadow-xl drop-shadow-shade-2"
+          className="pointer-events-none select-none hidden sm:block fixed z-100 max-h-screen h-screen max-w-[30vw] w-auto -right-10 top-0 drop-shadow-xl drop-shadow-shade-2"
         />
         <section className="relative z-20 min-h-screen flex flex-col w-full items-center justify-between space-y-3 px-4 sm:px-10 py-12 sm:py-20" id="home">
 
