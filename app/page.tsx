@@ -197,10 +197,10 @@ export default function Home() {
           </a>
 
         </section>
-        <footer className="min-h-30 bg-shade-1 border-t border-shade-2 w-full mb-0  flex items-center justify-between px-[20%] py-5 ">
+        <footer className="w-full border-t border-shade-2 bg-shade-1 flex flex-col sm:flex-row items-center justify-between gap-8 sm:gap-4 px-4 sm:px-8 lg:px-[12%] py-8">
           <div className="flex flex-col items-center gap-2">
             <h2 className="text-shade-2 text-xl">TrialRun YSWS</h2>
-            <img src="/trial-run-logo.png" className="h-15 w-15" alt="" />
+            <img src="/trial-run-logo.png" className="h-12 w-12 sm:h-15 sm:w-15" alt="" />
           </div>
 
           <div className="flex flex-col items-center gap-1">
@@ -212,8 +212,8 @@ export default function Home() {
           </div>
           <div className="flex flex-col items-center gap-2">
 
-            <a className="text-shade-3 text-lg hover:-translate-y-1 transition-transform" href="https://hackclub.enterprise.slack.com/archives/ ">Join the slack channel</a>
-            <h2 className="text-shade-2 text-xs max-w-[50%] text-center">fun fact: the whole site is made with 3 colors. even the logo</h2>
+            <a className="text-shade-3 text-base sm:text-lg text-center hover:-translate-y-1 transition-transform" href="https://hackclub.enterprise.slack.com/archives/ ">Join the slack channel</a>
+            <h2 className="text-shade-2 text-xs max-w-xs text-center">fun fact: the whole site is made with 3 colors. even the logo</h2>
           </div>
         </footer>
       </main>
