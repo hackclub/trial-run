@@ -26,7 +26,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${irishGrover.className} ${irishGrover.variable} h-full antialiased`}
     >
-      <Analytics />
       <body className="min-h-full scroll-smooth">
         {children}
         <svg
@@ -61,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </filter>
           </defs>
         </svg>
+        <Analytics />
       </body>
     </html>
   );
