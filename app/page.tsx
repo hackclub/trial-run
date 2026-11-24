@@ -198,7 +198,10 @@ export default function Home() {
 
         </section>
         <footer className="min-h-30 bg-shade-1 border-t border-shade-2 w-full mb-0  flex items-center justify-between px-[20%] py-5 ">
-          <h2 className="text-shade-2 text-xl">TrialRun YSWS</h2>
+          <div className="flex flex-col items-center gap-2">
+            <h2 className="text-shade-2 text-xl">TrialRun YSWS</h2>
+            <img src="/trial-run-logo.png" className="h-15 w-15" alt="" />
+          </div>
 
           <div className="flex flex-col items-center gap-1">
             <h2 className="text-shade-3 text-xl">made with love</h2>
