@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next"
 import { Irish_Grover } from "next/font/google";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${irishGrover.className} ${irishGrover.variable} h-full antialiased`}
     >
+      <Analytics />
       <body className="min-h-full scroll-smooth">
         {children}
         <svg
