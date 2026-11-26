@@ -128,31 +128,25 @@ export default function Home() {
             </article>
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/8bitdo.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/speaker.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
-              <p className="mt-2 text-sm sm:text-base">8bitdo controller - One of the best controllers to play games!</p>
+              <p className="mt-2 text-sm sm:text-base">RGB Speaker - Listen to some music, the colored way</p>
             </article>
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/hosting.webp" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/rgbKeycaps.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
-              <p className="mt-2 text-sm sm:text-base">Cloud hosting - Use these to host your beautiful projects!</p>
+              <p className="mt-2 text-sm sm:text-base">Key cap fidget - A simple fun rgb keychain you can play with!</p>
             </article>
-            <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-5">
-              <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/domain.webp" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
-              </div>
 
-              <p className="mt-2 text-sm sm:text-base">11$ domain - Get your own domain for your websites!</p>
-            </article>
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/keychron.jpg" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/aulaF75.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
-              <p className="mt-2 text-sm sm:text-base">Keychron Q6 ultra - An awesome keyboard. My personal choice!</p>
+              <p className="mt-2 text-sm sm:text-base">AULA-F75 - An awesome keyboard. My personal choice as it comes in 3-color combos hehee! </p>
             </article>
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
@@ -160,6 +154,14 @@ export default function Home() {
               </div>
 
               <p className="mt-2 text-sm sm:text-base">Playdate console - A 1 bit gaming handheld!</p>
+            </article>
+
+            <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-5">
+              <div className="relative drop-shadow-lg drop-shadow-shade-2">
+                <img src="/remarkable.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+              </div>
+
+              <p className="mt-2 text-sm sm:text-base">reMarkable Paper Pro - An E-Paper tablet where you can do literally anything productive</p>
             </article>
           </div>
           <h2 className="text-shade-2 text-xl">And a lot more coming up!!</h2>
