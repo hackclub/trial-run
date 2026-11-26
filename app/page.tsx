@@ -72,7 +72,7 @@ export default function Home() {
               <span className="text-4xl sm:text-5xl font-black">1</span>
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold">Create</h3>
-                <p className="mt-3 text-base sm:text-xl">Build your site with 3 colors.</p>
+                <p className="mt-3 text-base sm:text-xl">Build your basic website with 3 colors.</p>
               </div>
             </article>
 
@@ -80,7 +80,7 @@ export default function Home() {
               <span className="text-4xl sm:text-5xl font-black">2</span>
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold">Hunt</h3>
-                <p className="mt-3 text-base sm:text-xl">Gather suggestions from others.</p>
+                <p className="mt-3 text-base sm:text-xl">Gather suggestions from others from a really cool system on the website.</p>
               </div>
             </article>
 
@@ -88,7 +88,7 @@ export default function Home() {
               <span className="text-4xl sm:text-5xl font-black">3</span>
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold">Upgrade</h3>
-                <p className="mt-3 text-base sm:text-xl">Upgrade your project based on the best suggestions.</p>
+                <p className="mt-3 text-base sm:text-xl">Upgrade your project based on the suggestions you liked the most.</p>
               </div>
             </article>
 
@@ -96,7 +96,7 @@ export default function Home() {
               <span className="text-4xl sm:text-5xl font-black">4</span>
               <div>
                 <h3 className="text-3xl sm:text-4xl font-bold">Ship</h3>
-                <p className="mt-3 text-base sm:text-xl">Ship your site and get cool prizes.</p>
+                <p className="mt-3 text-base sm:text-xl">Ship your upgraded site and get cool prizes.</p>
               </div>
             </article>
 
@@ -120,7 +120,7 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-5xl items-stretch justify-center">
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/pico8.webp" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/pico8.webp" alt="" className="duotone group-hover:filter-none! active:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
 
               </div>
 
@@ -128,14 +128,14 @@ export default function Home() {
             </article>
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/speaker.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/speaker.png" alt="" className="duotone group-hover:filter-none! active:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
               <p className="mt-2 text-sm sm:text-base">RGB Speaker - Listen to some music, the colored way</p>
             </article>
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/rgbKeycaps.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/rgbKeycaps.png" alt="" className="duotone group-hover:filter-none! active:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
               <p className="mt-2 text-sm sm:text-base">Key cap fidget - A simple fun rgb keychain you can play with!</p>
@@ -143,14 +143,14 @@ export default function Home() {
 
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/aulaF75.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/aulaF75.png" alt="" className="duotone group-hover:filter-none! active:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
               <p className="mt-2 text-sm sm:text-base">AULA-F75 - An awesome keyboard. My personal choice as it comes in 3-color combos hehee! </p>
             </article>
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/playdate.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/playdate.png" alt="" className="duotone group-hover:filter-none! active:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
               <p className="mt-2 text-sm sm:text-base">Playdate console - A 1 bit gaming handheld!</p>
@@ -158,7 +158,7 @@ export default function Home() {
 
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/remarkable.png" alt="" className="duotone group-hover:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/remarkable.png" alt="" className="duotone group-hover:filter-none! active:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
               <p className="mt-2 text-sm sm:text-base">reMarkable Paper Pro - An E-Paper tablet where you can do literally anything productive</p>
