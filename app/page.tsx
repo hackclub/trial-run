@@ -143,10 +143,10 @@ export default function Home() {
 
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
-                <img src="/aulaF75.png" alt="" className="duotone group-hover:filter-none! active:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
+                <img src="/logitechMK240.png" alt="" className="duotone group-hover:filter-none! active:filter-none! transition-all! duration-300! max-h-32 sm:max-h-40 w-full object-contain" />
               </div>
 
-              <p className="mt-2 text-sm sm:text-base">AULA-F75 - An awesome keyboard. My personal choice as it comes in 3-color combos hehee! </p>
+              <p className="mt-2 text-sm sm:text-base">logitech MK240 - A budget dual tone (red-white) keyboard, mouse combo! </p>
             </article>
             <article className="group min-h-28 sm:min-h-52 rounded-3xl bg-shade-3 p-4 sm:p-5 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-5">
               <div className="relative drop-shadow-lg drop-shadow-shade-2">
