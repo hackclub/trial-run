@@ -41,11 +41,11 @@ async function AccountContent() {
                     </span>
                 )}
                 <div className="min-w-0">
-                    <h2 className="text-2xl sm:text-5xl font-bold break-words">
+                    <h2 className="text-2xl sm:text-5xl font-bold wrap-break-word">
                         {user.displayName ?? "__"}
                     </h2>
 
-                    <p className="mt-1 text-md sm:text-2xl font-light break-words">{user.firstName} {user.lastName}</p>
+                    <p className="mt-1 text-md sm:text-2xl font-light wrap-break-word">{user.firstName} {user.lastName}</p>
 
                 </div>
             </section>

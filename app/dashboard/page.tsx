@@ -72,7 +72,7 @@ async function DashboardContent({
                 <Link
                     href="/dashboard"
                     aria-label="Trial Run"
-                    className="order-first lg:order-none justify-self-center"
+                    className="order-first lg:order-0 justify-self-center"
                 >
                     <img
                         src="/trial-run-logo.png"
