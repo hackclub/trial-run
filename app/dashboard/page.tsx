@@ -2,25 +2,21 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { User, ShoppingBag, Blocks, Sword } from "lucide-react";
+import { getSession } from "@/lib/session";
 
 import { getHackatimeStatus } from "@/lib/hackatime";
 import HackatimePrompt from "../_components/hackatime-prompt";
-import { getSlackProfile } from "@/lib/cachet";
-import { getProfile } from "@/lib/profile";
 
 async function DashboardContent({
     searchParams,
 }: {
     searchParams: Promise<{ hackatime?: string }>;
 }) {
-    const user = await getProfile();
+    const user = await getSession();
     if (!user) redirect("/api/auth/login");
 
     const hackatime = await getHackatimeStatus();
     const { hackatime: hackatimeError } = await searchParams;
-
-    const slack = await getSlackProfile(user.slackId);
-    const displayName = slack?.displayName ?? user.displayName;
 
     return (
         <main className="flex flex-col items-center gap-10 sm:gap-14">
@@ -46,7 +42,7 @@ async function DashboardContent({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-6">
                     <Link
                         href="/dashboard/account"
-                        className="group relative isolate overflow-hidden min-h-40 sm:min-h-52 rounded-3xl bg-shade-3 p-5 sm:p-6 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-x-3 hover:-translate-y-3 hover:-rotate-2"
+                        className="group relative isolate overflow-hidden min-h-40 sm:min-h-52 rounded-3xl bg-shade-3 p-5 sm:p-6 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:translate-x-3 hover:translate-y-3 hover:rotate-2"
                     >
                         <User
                             className="absolute -bottom-5 -right-5 size-63 text-shade-1 opacity-30 rotate-12 transition-all duration-500"
@@ -59,7 +55,7 @@ async function DashboardContent({
 
                     <Link
                         href="/dashboard/projects"
-                        className="group relative isolate overflow-hidden min-h-40 sm:min-h-52 rounded-3xl bg-shade-2 p-5 sm:p-6 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-x-3 hover:translate-y-3 hover:rotate-2"
+                        className="group relative isolate overflow-hidden min-h-40 sm:min-h-52 rounded-3xl bg-shade-2 p-5 sm:p-6 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:translate-x-3 hover:translate-y-3 hover:rotate-2"
                     >
 
                         <Blocks
@@ -88,7 +84,7 @@ async function DashboardContent({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-6">
                     <Link
                         href="/dashboard/hunt"
-                        className="group relative isolate overflow-hidden min-h-40 sm:min-h-52 rounded-3xl bg-shade-2 p-5 sm:p-6 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:translate-x-3 hover:-translate-y-3 hover:rotate-2"
+                        className="group relative isolate overflow-hidden min-h-40 sm:min-h-52 rounded-3xl bg-shade-2 p-5 sm:p-6 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:translate-x-3 hover:translate-y-3 hover:rotate-2"
                     >
 
                         <Sword
@@ -105,7 +101,7 @@ async function DashboardContent({
 
                     <Link
                         href="/dashboard/shop"
-                        className="group relative isolate overflow-hidden min-h-40 sm:min-h-52 rounded-3xl bg-shade-3 p-5 sm:p-6 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:translate-x-3 hover:translate-y-3 hover:-rotate-2"
+                        className="group relative isolate overflow-hidden min-h-40 sm:min-h-52 rounded-3xl bg-shade-3 p-5 sm:p-6 text-shade-1 flex flex-col justify-between transition-all duration-300 ease-out hover:translate-x-3 hover:translate-y-3 hover:rotate-2"
                     >
                         <ShoppingBag
                             className="absolute -bottom-5 -right-5 size-63 text-shade-1 opacity-30 rotate-12 transition-all duration-500"
