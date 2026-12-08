@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --shade-1: #eff7ff;
-  --shade-2: #00478a;
-  --shade-3: #d30046;
+  --shade-1: oklch(94.433% 0.02833 246.571);
+  --shade-2: oklch(40.096% 0.12756 253.988);
+  --shade-3: oklch(55.098% 0.22031 15.043);
 }
 
 @theme inline {
