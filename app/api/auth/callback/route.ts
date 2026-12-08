@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { signSession, SESSION_COOKIE } from "@/lib/session";
-import { getSlackProfile, slackAvatar } from "@/lib/cachet";
 
 export async function GET(req: NextRequest) {
     const base = process.env.APP_URL!;
@@ -38,7 +37,6 @@ export async function GET(req: NextRequest) {
 
     const { identity } = await meRes.json();
 
-    const slack = await getSlackProfile(identity.slack_id);
 
     const session = await signSession({
         id: identity.id,
@@ -46,8 +44,6 @@ export async function GET(req: NextRequest) {
         lastName: identity.last_name,
         email: identity.primary_email,
         slackId: identity.slack_id,
-        displayName: slack?.displayName ?? identity.first_name,
-        slackPfp: identity.slack_id ? slackAvatar(identity.slack_id) : undefined,
         verificationStatus: identity.verification_status,
         yswsEligible: identity.ysws_eligible,
     });

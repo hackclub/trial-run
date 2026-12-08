@@ -2,16 +2,17 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, Link2, Unlink, LogOut } from "lucide-react";
-import { getSession } from "@/lib/session";
 import { getHackatimeStatus } from "@/lib/hackatime";
+import { getProfile } from "@/lib/profile";
 
 
 async function AccountContent() {
-    const user = await getSession();
+    const user = await getProfile();
     if (!user) redirect("/api/auth/login");
 
     const { linked } = await getHackatimeStatus();
     const initial = (user.displayName ?? user.firstName ?? "?").charAt(0).toUpperCase();
+
 
 
     return (
@@ -59,7 +60,7 @@ async function AccountContent() {
                         </div>
                         <p className="text-base sm:text-lg">
                             {linked
-                                ? "Hackatime is liked :D"
+                                ? "Hackatime is linked :D"
                                 : "Hackatime is not linked. link now."}
                         </p>
                     </div>

@@ -1,10 +1,9 @@
-// lib/cachet.ts
 export async function getSlackProfile(slackId?: string | null) {
     if (!slackId) return null;
     try {
         const res = await fetch(
             `https://cachet.dunkirk.sh/users/${encodeURIComponent(slackId)}`,
-            { signal: AbortSignal.timeout(3000) }
+            { next: { revalidate: 300 }, signal: AbortSignal.timeout(3000) }
         );
         if (!res.ok) return null;
         const data = await res.json();
