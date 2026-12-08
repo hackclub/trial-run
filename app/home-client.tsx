@@ -40,8 +40,8 @@ export default function HomeClient({ authSlot }: { authSlot: ReactNode }) {
 
                     <a className="text-shade-2 text-2xl sm:text-4xl decoration-none hover:text-shadow-xs hover:text-shadow-shade-3" href="https://hackclub.com">Hack Club</a>
                     <div className="flex flex-col gap-1 sm:gap-4 items-center w-full leading-none select-none">
-                        <h1 className="text-[clamp(5rem,24vw,12rem)] text-shade-3 text-shadow-lg text-shadow-shade-2">Trial</h1>
-                        <h1 className="text-[clamp(4rem,20vw,10rem)] text-shade-2 text-shadow-lg text-shadow-shade-3 sm:ml-36">Run</h1>
+                        <h1 className="text-[clamp(4rem,20vw,10rem)] text-shade-3 text-shadow-lg text-shadow-shade-2">Trial</h1>
+                        <h1 className="text-[clamp(3rem,17vw,8rem)] text-shade-2 text-shadow-lg text-shadow-shade-3 sm:ml-36">Run</h1>
                         <h2 className="text-lg sm:text-[2rem] text-shade-3 font-light max-w-[85%] sm:max-w-[50%] text-center mt-2 sm:mt-4">Build a 3-color site, gather tweaks, upgrade and ship to get prizes!</h2>
                     </div>
                     <div className="flex items-center justify-center gap-2">
@@ -214,7 +214,7 @@ export default function HomeClient({ authSlot }: { authSlot: ReactNode }) {
                         <h2 className="text-shade-3 text-lg">made with love</h2>
                         <h2 className="text-shade-3 text-lg">for Hack Club</h2>
 
-                        <h2 className="text-shade-2 text-sm">by coolcream</h2>
+                        <h2 className="text-shade-2 text-sm">by coolcream, sponsored by Josias</h2>
 
                     </div>
                     <div className="flex flex-col items-center gap-2">

@@ -10,6 +10,8 @@ export type SessionUser = {
     lastName?: string;
     email?: string;
     slackId?: string;
+    displayName?: string;
+    slackPfp?: string;
     verificationStatus?: string;
     yswsEligible?: boolean;
 };

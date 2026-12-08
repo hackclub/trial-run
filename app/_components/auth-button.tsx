@@ -1,7 +1,7 @@
 import { getSession } from "@/lib/session";
 
 const btn =
-    "p-4 text-[clamp(1.5rem,7vw,2rem)] rounded-2xl hover:-translate-y-3 transition-transform bg-shade-2 text-shade-1";
+    "p-4 text-[clamp(1.5rem,7vw,2rem)] rounded-2xl hover:-translate-y-3 transition-transform bg-shade-3 text-shade-1";
 
 export default async function AuthButton() {
     const user = await getSession();
