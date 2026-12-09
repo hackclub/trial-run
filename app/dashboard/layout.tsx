@@ -10,7 +10,7 @@ async function HackatimeStatus() {
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
     return (
-        <div className="relative min-h-full w-full bg-shade-1 px-4 py-16 sm:px-10 sm:py-20">
+        <div className="h-screen flex items-center justify-center flex-col relative w-full bg-shade-1 px-4 py-18 sm:px-10 sm:py-32">
             <Suspense fallback={null}>
                 <HackatimeStatus />
             </Suspense>

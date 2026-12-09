@@ -20,10 +20,6 @@ export default function DashboardNav() {
             </div>
 
             <div className={`${pill} flex items-center gap-1`}>
-                <Link href="/dashboard/account" aria-label="Account" className={item}>
-                    <User size={22} />
-                    <span className="hidden sm:inline">Account</span>
-                </Link>
                 <Link href="/dashboard/projects" aria-label="Projects" className={item}>
                     <Blocks size={22} />
                     <span className="hidden sm:inline">Projects</span>
@@ -35,6 +31,10 @@ export default function DashboardNav() {
                 <Link href="/dashboard/shop" aria-label="Shop" className={item}>
                     <ShoppingBag size={22} />
                     <span className="hidden sm:inline">Shop</span>
+                </Link>
+                <Link href="/dashboard/account" aria-label="Account" className={item}>
+                    <User size={22} />
+                    <span className="hidden sm:inline">Account</span>
                 </Link>
             </div>
 
