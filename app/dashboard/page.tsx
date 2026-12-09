@@ -4,9 +4,6 @@ import { redirect } from "next/navigation";
 import { User, ShoppingBag, Blocks, Sword } from "lucide-react";
 import { getSession } from "@/lib/session";
 
-import { getHackatimeStatus } from "@/lib/hackatime";
-import HackatimePrompt from "../_components/hackatime-prompt";
-
 async function DashboardContent({
     searchParams,
 }: {
@@ -15,27 +12,16 @@ async function DashboardContent({
     const user = await getSession();
     if (!user) redirect("/api/auth/login");
 
-    const hackatime = await getHackatimeStatus();
-    const { hackatime: hackatimeError } = await searchParams;
 
     return (
         <main className="flex flex-col items-center gap-10 sm:gap-14">
-            <HackatimePrompt linked={hackatime.linked} error={hackatimeError} />
-
             <header className="flex flex-col items-center gap-3 text-center">
                 <h1 className="text-[clamp(2.5rem,11vw,3.5rem)] leading-none text-shade-3 text-shadow-sm text-shadow-shade-2">
                     Trial Run
                 </h1>
                 <p className="text-shade-2 text-lg sm:text-2xl font-light">Welcome! {user.displayName ?? "hacker"}</p>
 
-                {!hackatime.linked && (
-                    <a
-                        href="/api/hackatime/login"
-                        className="mt-1 inline-flex items-center gap-2 rounded-full border-2 border-shade-3 px-4 py-1.5 text-sm sm:text-base text-shade-3    hover:bg-shade-3 hover:text-shade-1 transition-colors"
-                    >
-                        Hackatime not linked!!!
-                    </a>
-                )}
+
             </header>
 
             <nav className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-6 sm:gap-8 lg:gap-12 max-w-6xl w-full">
