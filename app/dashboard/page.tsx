@@ -63,7 +63,7 @@ async function DashboardContent({
                     <img
                         src="/trial-run-logo.png"
                         alt="Trial Run"
-                        className="size-40 sm:size-56 lg:size-72 object-contain select-none drop-shadow-xl drop-shadow-shade-3 transition-transform duration-500 ease-out hover:scale-105 hover:rotate-3"
+                        className="size-40 sm:size-56 lg:size-72 object-contain select-none drop-shadow-xl drop-shadow-shade-3 transition-transform duration-500 ease-out hover:scale-102"
                     />
                 </Link>
 

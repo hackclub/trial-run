@@ -23,13 +23,17 @@ export default function HackatimeNotice({ linked }: { linked: boolean }) {
 
     return (
         <>
-            <a
-                href="/api/hackatime/login"
-                className="absolute right-4 top-4 sm:right-10 sm:top-6 z-100 inline-flex items-center gap-2 rounded-full border-2 border-shade-3 bg-shade-1 px-4 py-1.5 text-sm sm:text-base text-shade-3 hover:bg-shade-3 hover:text-shade-1 transition-colors"
-            >
-                <AlertTriangle size={16} />
-                Hackatime not linked
-            </a>
+            <div className="absolute right-4 top-6 z-10 rounded-full border-2 border-shade-3 bg-shade-1 p-1 sm:right-10 sm:top-10">
+                <a
+                    href="/api/hackatime/login"
+                    aria-label="Hackatime not linked"
+                    title="Hackatime not linked"
+                    className="inline-flex h-11 items-center gap-2 rounded-full px-3 sm:px-4 text-base sm:text-lg text-shade-3 hover:bg-shade-3 hover:text-shade-1 transition-colors"
+                >
+                    <AlertTriangle size={22} />
+                    <span className="hidden sm:inline">Hackatime not linked</span>
+                </a>
+            </div>
 
             {open && (
                 <div
