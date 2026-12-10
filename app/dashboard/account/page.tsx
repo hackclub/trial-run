@@ -15,7 +15,7 @@ async function AccountContent() {
 
     return (
         <main className="mx-auto w-full max-w-3xl flex flex-col gap-6 sm:gap-8">
-            <h1 className="text-[clamp(2.5rem,12vw,4rem)] leading-none text-shade-3 text-shadow-md text-shadow-shade-2">
+            <h1 className="text-[clamp(2.5rem,12vw,4rem)] leading-none text-shade-2">
                 Account
             </h1>
 
