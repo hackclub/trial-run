@@ -27,29 +27,41 @@ export default function HomePage() {
           src="/graphic-1.png"
           alt=""
           style={{ x: leftX }}
-          className="mobile-edge-graphic pointer-events-none select-none fixed z-50 sm:z-100 h-[100vw] w-[20vw] max-w-none object-fill rotate-90 left-1/2 -ml-[10vw] -top-[40vw] sm:rotate-0 sm:ml-0 sm:-left-10 sm:top-0 sm:h-screen sm:max-h-screen sm:w-auto sm:max-w-[30vw] sm:object-contain drop-shadow-xl drop-shadow-shade-3"
+          className="mobile-edge-graphic pointer-events-none select-none fixed z-50 sm:z-100 h-[100vw] w-[20vw] max-w-none object-fill rotate-90 left-1/2 ml-[-10vw] top-[-40vw] sm:rotate-0 sm:ml-0 sm:-left-10 sm:top-0 sm:h-screen sm:max-h-screen sm:w-auto sm:max-w-[30vw] sm:object-contain drop-shadow-xl drop-shadow-shade-3"
         />
         <motion.img
           src="/graphic-2.png"
           alt=""
           style={{ x: rightX }}
-          className="mobile-edge-graphic pointer-events-none select-none fixed z-50 sm:z-100 h-[100vw] w-[20vw] max-w-none object-fill rotate-90 left-1/2 -ml-[10vw] -bottom-[40vw] sm:rotate-0 sm:ml-0 sm:left-auto sm:-right-10 sm:bottom-auto sm:top-0 sm:h-screen sm:max-h-screen sm:w-auto sm:max-w-[30vw] sm:object-contain drop-shadow-xl drop-shadow-shade-2"
+          className="mobile-edge-graphic pointer-events-none select-none fixed z-50 sm:z-100 h-[100vw] w-[20vw] max-w-none object-fill rotate-90 left-1/2 ml-[-10vw] bottom-[-40vw] sm:rotate-0 sm:ml-0 sm:left-auto sm:-right-10 sm:bottom-auto sm:top-0 sm:h-screen sm:max-h-screen sm:w-auto sm:max-w-[30vw] sm:object-contain drop-shadow-xl drop-shadow-shade-2"
         />
         <section className="relative z-20 mt-12 sm:mt-0 min-h-screen flex flex-col w-full items-center justify-center gap-5 sm:justify-between sm:gap-0 sm:space-y-3 px-4 sm:px-10 py-12 sm:py-20" id="home">
 
           <a className="text-shade-2 text-2xl sm:text-4xl decoration-none hover:text-shadow-xs hover:text-shadow-shade-3" href="https://hackclub.com">Hack Club</a>
-          <div className="flex flex-col gap-1 sm:gap-4 items-center w-full leading-none select-none">
+          <div className="flex flex-col gap-1 items-center w-full leading-none select-none">
             <h1 className="text-[clamp(4rem,20vw,10rem)] text-shade-3 text-shadow-lg text-shadow-shade-2">Trial</h1>
             <h1 className="text-[clamp(3rem,17vw,8rem)] text-shade-2 text-shadow-lg text-shadow-shade-3 sm:ml-36">Run</h1>
-            <h2 className="text-lg sm:text-[2rem] text-shade-3 font-light max-w-[85%] sm:max-w-[50%] text-center mt-2 sm:mt-4">Build a 3-color site, gather tweaks, upgrade and ship to get prizes!</h2>
+            <h2 className="text-lg sm:text-[1.6rem] text-shade-3 font-light max-w-[85%] sm:max-w-[50%] text-center mt-2 sm:mt-4">Build a 3-color site, gather tweaks, upgrade and ship to get prizes!</h2>
           </div>
-          <div className="flex items-center justify-center gap-2">
-            <a href="/api/auth/login" className={"p-4 text-[clamp(1.5rem,7vw,2rem)] rounded-2xl hover:-translate-y-3 transition-transform bg-shade-3 text-shade-1"}>Login!</a>
+          <div className="flex flex-col items-center justify-center gap-2">
+            <div className="flex items-center gap-2">
+              <input
+                type="email"
+                className="border-4 py-2 px-4 placeholder:text-shade-2 text-shade-3 rounded-2xl text-2xl border-shade-2 outline-none focus:outline-none focus:ring-0 focus:border-shade-2 active:ring-0"
+                placeholder="you@example.com"
+              />
+              <a
+                href="/api/auth/login"
+                className={"p-3 rounded-2xl text-2xl hover:-translate-y-0.5 transition-transform bg-shade-3 text-shade-1"}
+              >
+                Login!
+              </a>
+            </div>
             <a
               href="https://rsvp.soon.it/trial-run"
               rel="noopener"
               target="_blank"
-              className="p-4 text-[clamp(1.5rem,7vw,2rem)] rounded-2xl hover:-translate-y-3 transition-transform bg-shade-2 text-shade-1"
+              className="p-2 w-full rounded-2xl hover:-translate-y-0.5 transition-transform text-center text-2xl bg-shade-2 text-shade-1"
             >
               RSVP now!!
             </a>
