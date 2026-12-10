@@ -12,7 +12,7 @@ export default function LockedPage() {
                     href="/"
                     className="rounded-2xl bg-shade-2 px-5 py-3 text-xl text-shade-1 transition-transform hover:-translate-y-1"
                 >
-                    Back home
+                    Go Back home
                 </Link>
             </div>
         </main>
