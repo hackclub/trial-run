@@ -9,9 +9,7 @@ export default function ProjectCard({ project: p, index }: { project: Project; i
     const rejected = p.status === "rejected";
     const even = index % 2 === 0;
 
-    const surface = rejected
-        ? "border-4 border-shade-3 bg-shade-1 text-shade-3"
-        : "bg-shade-2 text-shade-1";
+    const surface = "bg-shade-2 text-shade-1";
 
     const badge = rejected
         ? "bg-shade-3 text-shade-1"
