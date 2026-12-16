@@ -1,0 +1,128 @@
+import { sql } from "drizzle-orm";
+import {
+    boolean,
+    check,
+    date,
+    index,
+    integer,
+    jsonb,
+    pgTable,
+    primaryKey,
+    text,
+    timestamp,
+    uniqueIndex,
+    uuid,
+} from "drizzle-orm/pg-core";
+
+const utc = (name: string) => timestamp(name, { withTimezone: true });
+
+export const projectStatuses = [
+    "building",
+    "first_review",
+    "needs_changes",
+    "hunting",
+    "upgrading",
+    "final_review",
+    "approved",
+    "rejected",
+] as const;
+export type ProjectStatus = (typeof projectStatuses)[number];
+
+export const users = pgTable("users", {
+    id: text("id").primaryKey(),
+    firstName: text("first_name"),
+    lastName: text("last_name"),
+    email: text("email"),
+    slackId: text("slack_id"),
+    birthday: date("birthday"),
+    addressLine1: text("address_line_1"),
+    addressLine2: text("address_line_2"),
+    city: text("city"),
+    state: text("state"),
+    country: text("country"),
+    zip: text("zip"),
+    role: text("role").notNull().default("user"),
+    createdAt: utc("created_at").notNull().defaultNow(),
+    lastLoginAt: utc("last_login_at").notNull().defaultNow(),
+});
+
+export const hackatimeConnections = pgTable("hackatime_connections", {
+    userId: text("user_id")
+        .primaryKey()
+        .references(() => users.id, { onDelete: "cascade" }),
+    hackatimeUserId: text("hackatime_user_id").notNull(),
+    encryptedToken: text("encrypted_token").notNull(),
+    linkedAt: utc("linked_at").notNull().defaultNow(),
+});
+
+export const projects = pgTable(
+    "projects",
+    {
+        id: uuid("id").primaryKey().defaultRandom(),
+        ownerId: text("owner_id")
+            .notNull()
+            .references(() => users.id),
+        name: text("name").notNull(),
+        description: text("description").notNull(),
+        repoUrl: text("repo_url").notNull(),
+        demoUrl: text("demo_url").notNull(),
+        screenshotUrl: text("screenshot_url"),
+        technicalFeatures: text("technical_features"),
+        status: text("status").$type<ProjectStatus>().notNull().default("building"),
+        reviewStage: text("review_stage").$type<"first_review" | "final_review">(),
+        reviewReason: text("review_reason"),
+        isDuplicateRepo: boolean("is_duplicate_repo").notNull().default(false),
+        duplicateJustification: text("duplicate_justification"),
+        createdAt: utc("created_at").notNull().defaultNow(),
+        submittedAt: utc("submitted_at"),
+        updatedAt: utc("updated_at")
+            .notNull()
+            .defaultNow()
+            .$onUpdate(() => new Date()),
+    },
+    (t) => [
+        index("projects_owner_idx").on(t.ownerId),
+        index("projects_repo_url_idx").on(t.repoUrl),
+        check(
+            "projects_status_check",
+            sql`${t.status} in (${sql.raw(projectStatuses.map((s) => `'${s}'`).join(","))})`
+        ),
+    ]
+);
+
+export const projectHackatimeProjects = pgTable(
+    "project_hackatime_projects",
+    {
+        projectId: uuid("project_id")
+            .notNull()
+            .references(() => projects.id, { onDelete: "cascade" }),
+        ownerId: text("owner_id")
+            .notNull()
+            .references(() => users.id),
+        hackatimeProject: text("hackatime_project").notNull(),
+    },
+    (t) => [
+        primaryKey({ columns: [t.projectId, t.hackatimeProject] }),
+        uniqueIndex("one_hackatime_project_per_owner").on(t.ownerId, t.hackatimeProject),
+    ]
+);
+
+export const hourSnapshots = pgTable(
+    "hour_snapshots",
+    {
+        id: uuid("id").primaryKey().defaultRandom(),
+        projectId: uuid("project_id")
+            .notNull()
+            .references(() => projects.id, { onDelete: "cascade" }),
+        kind: text("kind").$type<"first" | "final">().notNull(),
+        hackatimeUserId: text("hackatime_user_id").notNull(),
+        cutoffAt: utc("cutoff_at").notNull(),
+        takenAt: utc("taken_at").notNull().defaultNow(),
+        totalSeconds: integer("total_seconds").notNull(),
+        breakdown: jsonb("breakdown").$type<{ project: string; seconds: number }[]>().notNull(),
+    },
+    (t) => [
+        index("hour_snapshots_project_idx").on(t.projectId),
+        check("hour_snapshots_kind_check", sql`${t.kind} in ('first','final')`),
+    ]
+);
