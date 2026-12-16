@@ -53,7 +53,9 @@ export const hackatimeConnections = pgTable("hackatime_connections", {
     hackatimeUserId: text("hackatime_user_id").notNull(),
     encryptedToken: text("encrypted_token").notNull(),
     linkedAt: utc("linked_at").notNull().defaultNow(),
-});
+},
+    (t) => [uniqueIndex("hackatime_user_unique").on(t.hackatimeUserId)]
+);
 
 export const projects = pgTable(
     "projects",

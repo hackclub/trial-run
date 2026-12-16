@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
-import { HACKATIME_BASE, HACKATIME_COOKIE } from "@/lib/hackatime";
+import { HACKATIME_BASE } from "@/lib/hackatime";
+
+import { db } from "@/db";
+import { hackatimeConnections } from "@/db/schema";
+import { encrypt } from "@/lib/crypto";
 
 export async function GET(req: NextRequest) {
     const base = process.env.APP_URL!;
@@ -42,20 +46,28 @@ export async function GET(req: NextRequest) {
 
 
     const session = await getSession();
-    if (session?.slackId && me.slack_id && session.slackId !== me.slack_id) {
+    if (!session) return NextResponse.redirect(`${base}/api/auth/login`);
+
+    if (session.slackId && me.slack_id && session.slackId !== me.slack_id) {
         return fail("mismatch");
     }
 
+    try {
+        const encryptedToken = encrypt(access_token);
+        await db
+            .insert(hackatimeConnections)
+            .values({ userId: session.id, hackatimeUserId: String(me.id), encryptedToken })
+            .onConflictDoUpdate({
+                target: hackatimeConnections.userId,
+                set: { hackatimeUserId: String(me.id), encryptedToken, linkedAt: new Date() },
+            });
+    } catch (err) {
+        console.error("hackatime link failed", err);
+        return fail("failed");
+    }
+
     const res = NextResponse.redirect(`${base}/dashboard`);
-
-    res.cookies.set(HACKATIME_COOKIE, access_token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge: 60 * 60 * 24 * 180,
-        path: "/",
-    });
-
     res.cookies.delete("hackatime_oauth_state");
+    res.cookies.delete("hackatime_token");
     return res;
 }

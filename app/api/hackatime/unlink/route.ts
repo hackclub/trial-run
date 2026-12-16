@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { HACKATIME_BASE, HACKATIME_COOKIE } from "@/lib/hackatime";
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { hackatimeConnections } from "@/db/schema";
+import { getSession } from "@/lib/session";
+import { HACKATIME_BASE, getHackatimeToken } from "@/lib/hackatime";
 
-export async function POST(req: NextRequest) {
-    const token = req.cookies.get(HACKATIME_COOKIE)?.value;
+export async function POST(_req: NextRequest) {
+    const base = process.env.APP_URL!;
+    const user = await getSession();
+    if (!user) return NextResponse.redirect(`${base}/api/auth/login`, { status: 303 });
 
+    const token = await getHackatimeToken(user.id);
     if (token) {
         try {
             await fetch(`${HACKATIME_BASE}/oauth/revoke`, {
@@ -21,7 +28,9 @@ export async function POST(req: NextRequest) {
         }
     }
 
-    const res = NextResponse.redirect(`${process.env.APP_URL}/dashboard/account`, { status: 303 });
-    res.cookies.delete(HACKATIME_COOKIE);
+    await db.delete(hackatimeConnections).where(eq(hackatimeConnections.userId, user.id));
+
+    const res = NextResponse.redirect(`${base}/dashboard/account`, { status: 303 });
+    res.cookies.delete("hackatime_token");
     return res;
 }

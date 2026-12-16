@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { signSession, SESSION_COOKIE } from "@/lib/session";
 import { getSlackProfile, slackAvatar } from "@/lib/cachet";
 
+import { db } from "@/db";
+import { users } from "@/db/schema";
+
 export async function GET(req: NextRequest) {
     const base = process.env.APP_URL!;
     const code = req.nextUrl.searchParams.get("code");
@@ -38,8 +41,32 @@ export async function GET(req: NextRequest) {
 
     const { identity } = await meRes.json();
 
-    const slack = await getSlackProfile(identity.slack_id);
+    try {
+        await db
+            .insert(users)
+            .values({
+                id: identity.id,
+                firstName: identity.first_name ?? null,
+                lastName: identity.last_name ?? null,
+                email: identity.primary_email ?? null,
+                slackId: identity.slack_id ?? null,
+            })
+            .onConflictDoUpdate({
+                target: users.id,
+                set: {
+                    firstName: identity.first_name ?? null,
+                    lastName: identity.last_name ?? null,
+                    email: identity.primary_email ?? null,
+                    slackId: identity.slack_id ?? null,
+                    lastLoginAt: new Date(),
+                },
+            });
+    } catch (err) {
+        console.error("user upsert failed", err);
+        return NextResponse.redirect(`${base}/?error=db_failed`);
+    }
 
+    const slack = await getSlackProfile(identity.slack_id);
     const session = await signSession({
         id: identity.id,
         firstName: identity.first_name,
