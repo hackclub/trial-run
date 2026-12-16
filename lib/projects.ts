@@ -1,13 +1,11 @@
+import "server-only";
+import { desc, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { projects, type ProjectStatus } from "@/db/schema";
+
 export const HUNT_TARGET = 5;
 
-export type Status =
-    | "building"
-    | "first_review"
-    | "rejected"
-    | "hunting"
-    | "upgrading"
-    | "final_review"
-    | "approved";
+export type Status = ProjectStatus;
 
 export type Rejection = {
     from: "first_review" | "final_review";
@@ -15,7 +13,7 @@ export type Rejection = {
 };
 
 export type Project = {
-    id: string;
+    id: number;
     name: string;
     description: string;
     status: Status;
@@ -25,41 +23,59 @@ export type Project = {
     rejection?: Rejection;
 };
 
-const mockProjects: Project[] = [
-    { id: "1", name: "Pixel Portfolio", description: "A personal site built in exactly three colors.", status: "building", hours: 4.5, huntsGiven: 0, suggestionsReceived: 0 },
-    { id: "2", name: "Retro Recipes", description: "A recipe collection with a chunky, old-school look.", status: "first_review", hours: 8, huntsGiven: 0, suggestionsReceived: 0 },
-    {
-        id: "3", name: "Color Clock", description: "A clock that changes shade with the time of day.", status: "rejected", hours: 6.5, huntsGiven: 0, suggestionsReceived: 0,
-        rejection: { from: "first_review", reason: "The footer uses a fourth color. Keep the whole site to exactly three and resubmit." },
-    },
-    { id: "4", name: "Tiny Tunes", description: "A mini music player for your favorite playlists.", status: "hunting", hours: 12, huntsGiven: 3, suggestionsReceived: 2 },
-    { id: "5", name: "Pocket Planner", description: "A day planner that fits on one screen.", status: "upgrading", hours: 15.5, huntsGiven: 5, suggestionsReceived: 6 },
-    { id: "6", name: "Neon Notes", description: "Sticky notes with a glow.", status: "final_review", hours: 21, huntsGiven: 5, suggestionsReceived: 6 },
-    {
-        id: "7", name: "Glow Gallery", description: "A photo gallery with hover effects.", status: "rejected", hours: 19, huntsGiven: 5, suggestionsReceived: 7,
-        rejection: { from: "final_review", reason: "The upgrade changes aren't visible yet. Apply at least a few of the suggestions you liked." },
-    },
-    { id: "8", name: "Shade Shop", description: "A tiny storefront in three colors.", status: "approved", hours: 24, huntsGiven: 5, suggestionsReceived: 7 },
-];
+export type PublicProject = Pick<
+    Project,
+    "id" | "name" | "description" | "hours" | "huntsGiven" | "suggestionsReceived"
+>;
 
-export async function getProjects(): Promise<Project[]> {
-    return mockProjects;
+export type ProjectView =
+    | { isOwner: true; project: Project }
+    | { isOwner: false; project: PublicProject };
+
+type Row = typeof projects.$inferSelect;
+
+// Placeholders: hours = item 9, hunts and suggestions = the hunt tier
+const stats = { hours: 0, huntsGiven: 0, suggestionsReceived: 0 };
+
+function toProject(r: Row): Project {
+    return {
+        id: r.id,
+        name: r.name,
+        description: r.description,
+        status: r.status,
+        ...stats,
+        rejection: r.reviewStage
+            ? { from: r.reviewStage, reason: r.reviewReason ?? "No reason was given." }
+            : undefined,
+    };
 }
 
-export async function getProject(
-    id: string,
-    draft?: { name?: string; description?: string }
-): Promise<Project> {
-    const found = mockProjects.find((p) => p.id === id);
-    if (found) return found;
+export async function getProjects(ownerId: string): Promise<Project[]> {
+    const rows = await db
+        .select()
+        .from(projects)
+        .where(eq(projects.ownerId, ownerId))
+        .orderBy(desc(projects.createdAt));
+    return rows.map(toProject);
+}
+
+function parseId(raw: string): number | null {
+    if (!/^[1-9]\d{0,9}$/.test(raw)) return null;
+    const n = Number(raw);
+    return n <= 2147483647 ? n : null;
+}
+
+export async function getProject(viewerId: string, rawId: string): Promise<ProjectView | null> {
+    const id = parseId(rawId);
+    if (id === null) return null;
+
+    const [row] = await db.select().from(projects).where(eq(projects.id, id)).limit(1);
+    if (!row) return null;
+
+    if (row.ownerId === viewerId) return { isOwner: true, project: toProject(row) };
 
     return {
-        id,
-        name: draft?.name?.trim() || "Untitled project",
-        description: draft?.description?.trim() || "No description yet.",
-        status: "building",
-        hours: 0,
-        huntsGiven: 0,
-        suggestionsReceived: 0,
+        isOwner: false,
+        project: { id: row.id, name: row.name, description: row.description, ...stats },
     };
 }

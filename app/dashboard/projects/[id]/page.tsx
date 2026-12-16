@@ -1,16 +1,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Check, Clock, Sword, Lightbulb, TriangleAlert } from "lucide-react";
 import { getSession } from "@/lib/session";
+import { notFound, redirect } from "next/navigation";
 import { HUNT_TARGET, getProject, type Project } from "@/lib/projects";
-import { huntComplete, stepIndex, steps } from "@/lib/project-status";
+import { huntComplete, isNegative, stepIndex, steps } from "@/lib/project-status";
 import Pips from "@/app/_components/pips";
+import PublicProjectView from "./public-project-view";
 
-type Props = {
-    params: Promise<{ id: string }>;
-    searchParams: Promise<{ name?: string; description?: string }>;
-};
+type Props = { params: Promise<{ id: string }> };
 
 function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }) {
     const title = "text-2xl sm:text-3xl font-bold";
@@ -38,7 +36,7 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                 </>
             );
 
-        case "rejected": {
+        case "needs_changes": {
             const first = p.rejection?.from !== "final_review";
             return (
                 <>
@@ -59,6 +57,17 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                 </>
             );
         }
+
+        case "rejected":
+            return (
+                <>
+                    <h2 className={title}>Rejected</h2>
+                    <p className={text}>This project cannot be resubmitted.</p>
+                    <p className={`rounded-2xl p-4 ${text} ${inset}`}>
+                        {p.rejection?.reason ?? "No reason was given."}
+                    </p>
+                </>
+            );
 
         case "hunting": {
             const ready = huntComplete(p);
@@ -140,16 +149,19 @@ function StatusPanel({ project }: { project: Project }) {
     );
 }
 
-async function ProjectContent({ params, searchParams }: Props) {
+async function ProjectContent({ params }: Props) {
     const user = await getSession();
     if (!user) redirect("/api/auth/login");
 
     const { id } = await params;
-    const { name, description } = await searchParams;
-    const project = await getProject(id, { name, description });
+    const view = await getProject(user.id, id);
+    if (!view) notFound();
+    if (!view.isOwner) return <PublicProjectView project={view.project} />;
 
+    const project = view.project;
     const current = stepIndex(project);
-    const rejected = project.status === "rejected";
+
+    const rejected = isNegative(project.status);
     const approved = project.status === "approved";
 
     return (
@@ -224,10 +236,10 @@ async function ProjectContent({ params, searchParams }: Props) {
     );
 }
 
-export default function ProjectPage({ params, searchParams }: Props) {
+export default function ProjectPage({ params }: Props) {
     return (
         <Suspense fallback={null}>
-            <ProjectContent params={params} searchParams={searchParams} />
+            <ProjectContent params={params} />
         </Suspense>
     );
 }

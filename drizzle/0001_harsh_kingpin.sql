@@ -1,1 +1,0 @@
-CREATE UNIQUE INDEX "hackatime_user_unique" ON "hackatime_connections" USING btree ("hackatime_user_id");

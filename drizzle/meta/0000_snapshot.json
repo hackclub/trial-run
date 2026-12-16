@@ -1,5 +1,5 @@
 {
-  "id": "d99269ef-d7b9-4e0d-970e-f5f92211e570",
+  "id": "11455725-769d-4049-8ca0-2f760db80ef5",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -34,7 +34,23 @@
           "default": "now()"
         }
       },
-      "indexes": {},
+      "indexes": {
+        "hackatime_user_unique": {
+          "name": "hackatime_user_unique",
+          "columns": [
+            {
+              "expression": "hackatime_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
       "foreignKeys": {
         "hackatime_connections_user_id_users_id_fk": {
           "name": "hackatime_connections_user_id_users_id_fk",
@@ -69,7 +85,7 @@
         },
         "project_id": {
           "name": "project_id",
-          "type": "uuid",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
@@ -160,7 +176,7 @@
       "columns": {
         "project_id": {
           "name": "project_id",
-          "type": "uuid",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
@@ -248,10 +264,20 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "uuid",
+          "type": "integer",
           "primaryKey": true,
           "notNull": true,
-          "default": "gen_random_uuid()"
+          "identity": {
+            "type": "always",
+            "name": "projects_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
         },
         "owner_id": {
           "name": "owner_id",

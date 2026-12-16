@@ -60,7 +60,7 @@ export const hackatimeConnections = pgTable("hackatime_connections", {
 export const projects = pgTable(
     "projects",
     {
-        id: uuid("id").primaryKey().defaultRandom(),
+        id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
         ownerId: text("owner_id")
             .notNull()
             .references(() => users.id),
@@ -95,7 +95,7 @@ export const projects = pgTable(
 export const projectHackatimeProjects = pgTable(
     "project_hackatime_projects",
     {
-        projectId: uuid("project_id")
+        projectId: integer("project_id")
             .notNull()
             .references(() => projects.id, { onDelete: "cascade" }),
         ownerId: text("owner_id")
@@ -113,7 +113,7 @@ export const hourSnapshots = pgTable(
     "hour_snapshots",
     {
         id: uuid("id").primaryKey().defaultRandom(),
-        projectId: uuid("project_id")
+        projectId: integer("project_id")
             .notNull()
             .references(() => projects.id, { onDelete: "cascade" }),
         kind: text("kind").$type<"first" | "final">().notNull(),

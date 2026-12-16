@@ -3,11 +3,10 @@ import { Clock } from "lucide-react";
 import StatusBadge from "@/app/_components/status-badge";
 import Pips from "@/app/_components/pips";
 import { HUNT_TARGET, type Project } from "@/lib/projects";
-import { summaryLine } from "@/lib/project-status";
+import { isNegative, summaryLine } from "@/lib/project-status";
 
 export default function ProjectCard({ project: p, index }: { project: Project; index: number }) {
-    const rejected = p.status === "rejected";
-    const even = index % 2 === 0;
+    const rejected = isNegative(p.status);
 
     const surface = "bg-shade-2 text-shade-1";
 
