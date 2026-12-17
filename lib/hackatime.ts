@@ -42,3 +42,39 @@ export const getHackatimeStatus = cache(async (): Promise<{ linked: boolean }> =
         return { linked: true };
     }
 });
+
+export type HackatimeProject = { name: string; seconds: number };
+
+export const getHackatimeProjects = cache(
+    async (userId: string): Promise<HackatimeProject[] | null> => {
+        const token = await getHackatimeToken(userId);
+        if (!token) return null;
+
+        try {
+            const url = new URL(`${HACKATIME_BASE}/api/v1/authenticated/projects`);
+            if (process.env.HOURS_START_DATE) url.searchParams.set("start", process.env.HOURS_START_DATE);
+
+            const res = await fetch(url, {
+                headers: { Authorization: `Bearer ${token}` },
+                cache: "no-store",
+                signal: AbortSignal.timeout(5000),
+            });
+
+            if (!res.ok) {
+                console.error("hackatime projects failed", res.status);
+                return null;
+            }
+
+            const data = (await res.json()) as {
+                projects?: { name?: string; total_seconds?: number; archived?: boolean }[];
+            };
+
+            return (data.projects ?? [])
+                .filter((p) => p.name && !p.archived)
+                .map((p) => ({ name: p.name!, seconds: Number(p.total_seconds) || 0 }));
+        } catch (err) {
+            console.error("hackatime projects threw", err);
+            return null;
+        }
+    }
+);

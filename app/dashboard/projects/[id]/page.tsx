@@ -4,11 +4,114 @@ import { Check, Clock, Sword, Lightbulb, TriangleAlert } from "lucide-react";
 import { getSession } from "@/lib/session";
 import { notFound, redirect } from "next/navigation";
 import { HUNT_TARGET, getProject, type Project } from "@/lib/projects";
-import { huntComplete, isNegative, stepIndex, steps } from "@/lib/project-status";
+import { huntComplete, isNegative, stepIndex, steps, EDITABLE_STATUSES } from "@/lib/project-status";
 import Pips from "@/app/_components/pips";
 import PublicProjectView from "./public-project-view";
 
+import { getAttachedNames, getPickerData } from "@/lib/hackatime-projects";
+import HackatimeSection from "./hackatime-section";
+import { getProjectHours } from "@/lib/hours";
+
 type Props = { params: Promise<{ id: string }> };
+
+async function ProjectContent({ params }: Props) {
+    const user = await getSession();
+    if (!user) redirect("/api/auth/login");
+
+    const { id } = await params;
+    const view = await getProject(user.id, id);
+    if (!view) notFound();
+    if (!view.isOwner) return <PublicProjectView project={view.project} />;
+
+    const baseProject = view.project;
+    const editable = EDITABLE_STATUSES.includes(baseProject.status);
+    const liveHours = await getProjectHours(user.id, baseProject.id, editable);
+    const project = { ...baseProject, hours: liveHours ?? 0 };
+
+    const current = stepIndex(project);
+
+    const [attached, picker] = await Promise.all([
+        getAttachedNames(project.id),
+        editable ? getPickerData(user.id, project.id) : Promise.resolve(null),
+    ]);
+
+    const rejected = isNegative(project.status);
+    const approved = project.status === "approved";
+
+    return (
+        <main className="mx-auto w-full max-w-5xl flex flex-col gap-6 sm:gap-8">
+
+            <header className="flex flex-col items-start gap-3">
+                <h1 className="text-[clamp(2.5rem,12vw,4rem)] leading-none text-shade-3 text-shadow-md text-shadow-shade-2 wrap-break-word">
+                    {project.name}
+                </h1>
+                <p className="text-lg sm:text-2xl font-light text-shade-2">{project.description}</p>
+            </header>
+
+            <section className="rounded-3xl border-2 border-shade-2 bg-shade-1 p-4 sm:p-6 text-shade-2">
+                <ol className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
+                    {steps.map((label, i) => {
+                        const isCurrent = i === current;
+                        const done = i < current || (approved && isCurrent);
+                        const style = done
+                            ? "bg-shade-3 text-shade-1"
+                            : isCurrent
+                                ? "bg-shade-2 text-shade-1"
+                                : "border-2 border-shade-2 text-shade-2";
+
+                        return (
+                            <li
+                                key={label}
+                                aria-current={isCurrent ? "step" : undefined}
+                                className={`rounded-2xl p-3 text-center ${style}`}
+                            >
+                                <span className="grid h-8 place-items-center">
+                                    {done ? (
+                                        <Check size={24} />
+                                    ) : isCurrent && rejected ? (
+                                        <TriangleAlert size={24} />
+                                    ) : (
+                                        <span className="text-2xl font-black">{i + 1}</span>
+                                    )}
+                                </span>
+                                <span className="block text-sm sm:text-base font-bold">{label}</span>
+                            </li>
+                        );
+                    })}
+                </ol>
+            </section>
+
+            <StatusPanel project={project} />
+            <HackatimeSection projectId={project.id} editable={editable} attached={attached} picker={picker} />
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <section className="flex items-center gap-4 rounded-3xl bg-shade-3 p-5 text-shade-1">
+                    <Clock size={36} />
+                    <div>
+                        <p className="text-3xl font-black">{project.hours}h</p>
+                        <p className="text-sm sm:text-base">Time tracked</p>
+                    </div>
+                </section>
+                <section className="flex items-center gap-4 rounded-3xl bg-shade-2 p-5 text-shade-1">
+                    <Lightbulb size={36} />
+                    <div>
+                        <p className="text-3xl font-black">{project.suggestionsReceived}</p>
+                        <p className="text-sm sm:text-base">Suggestions received</p>
+                    </div>
+                </section>
+                <section className="flex items-center gap-4 rounded-3xl bg-shade-3 p-5 text-shade-1">
+                    <Sword size={36} />
+                    <div>
+                        <p className="text-3xl font-black">{project.huntsGiven}</p>
+                        <p className="text-sm sm:text-base">Projects hunted</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    );
+}
+
+
 
 function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }) {
     const title = "text-2xl sm:text-3xl font-bold";
@@ -146,93 +249,6 @@ function StatusPanel({ project }: { project: Project }) {
         <section className={`flex flex-col gap-2 rounded-3xl p-4 sm:p-6 ${panel}`}>
             <PanelBody p={project} btn={btn} inset={inset} />
         </section>
-    );
-}
-
-async function ProjectContent({ params }: Props) {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
-
-    const { id } = await params;
-    const view = await getProject(user.id, id);
-    if (!view) notFound();
-    if (!view.isOwner) return <PublicProjectView project={view.project} />;
-
-    const project = view.project;
-    const current = stepIndex(project);
-
-    const rejected = isNegative(project.status);
-    const approved = project.status === "approved";
-
-    return (
-        <main className="mx-auto w-full max-w-5xl flex flex-col gap-6 sm:gap-8">
-
-            <header className="flex flex-col items-start gap-3">
-                <h1 className="text-[clamp(2.5rem,12vw,4rem)] leading-none text-shade-3 text-shadow-md text-shadow-shade-2 wrap-break-word">
-                    {project.name}
-                </h1>
-                <p className="text-lg sm:text-2xl font-light text-shade-2">{project.description}</p>
-            </header>
-
-            <section className="rounded-3xl border-2 border-shade-2 bg-shade-1 p-4 sm:p-6 text-shade-2">
-                <ol className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
-                    {steps.map((label, i) => {
-                        const isCurrent = i === current;
-                        const done = i < current || (approved && isCurrent);
-                        const style = done
-                            ? "bg-shade-3 text-shade-1"
-                            : isCurrent
-                                ? "bg-shade-2 text-shade-1"
-                                : "border-2 border-shade-2 text-shade-2";
-
-                        return (
-                            <li
-                                key={label}
-                                aria-current={isCurrent ? "step" : undefined}
-                                className={`rounded-2xl p-3 text-center ${style}`}
-                            >
-                                <span className="grid h-8 place-items-center">
-                                    {done ? (
-                                        <Check size={24} />
-                                    ) : isCurrent && rejected ? (
-                                        <TriangleAlert size={24} />
-                                    ) : (
-                                        <span className="text-2xl font-black">{i + 1}</span>
-                                    )}
-                                </span>
-                                <span className="block text-sm sm:text-base font-bold">{label}</span>
-                            </li>
-                        );
-                    })}
-                </ol>
-            </section>
-
-            <StatusPanel project={project} />
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                <section className="flex items-center gap-4 rounded-3xl bg-shade-3 p-5 text-shade-1">
-                    <Clock size={36} />
-                    <div>
-                        <p className="text-3xl font-black">{project.hours}h</p>
-                        <p className="text-sm sm:text-base">Time tracked</p>
-                    </div>
-                </section>
-                <section className="flex items-center gap-4 rounded-3xl bg-shade-2 p-5 text-shade-1">
-                    <Lightbulb size={36} />
-                    <div>
-                        <p className="text-3xl font-black">{project.suggestionsReceived}</p>
-                        <p className="text-sm sm:text-base">Suggestions received</p>
-                    </div>
-                </section>
-                <section className="flex items-center gap-4 rounded-3xl bg-shade-3 p-5 text-shade-1">
-                    <Sword size={36} />
-                    <div>
-                        <p className="text-3xl font-black">{project.huntsGiven}</p>
-                        <p className="text-sm sm:text-base">Projects hunted</p>
-                    </div>
-                </section>
-            </div>
-        </main>
     );
 }
 

@@ -4,10 +4,15 @@ import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getSession } from "@/lib/session";
 import NewProjectForm from "./new-project-form";
+import { getPickerData } from "@/lib/hackatime-projects";
+
 
 async function NewProjectContent() {
     const user = await getSession();
     if (!user) redirect("/api/auth/login");
+
+    const picker = await getPickerData(user.id);
+
 
     return (
         <main className="mx-auto flex w-full max-w-xl flex-col gap-6 text-shade-2 sm:gap-8">
@@ -24,7 +29,7 @@ async function NewProjectContent() {
                 <p className="text-base opacity-70">All fields are required.</p>
             </header>
 
-            <NewProjectForm />
+            <NewProjectForm picker={picker} />
         </main>
     );
 }

@@ -14,7 +14,7 @@ export default function PublicProjectView({ project }: { project: PublicProject 
             </Link>
 
             <header className="flex flex-col gap-2">
-                <h1 className="text-[clamp(2.5rem,12vw,4rem)] leading-none text-shade-3 text-shadow-md text-shadow-shade-2 break-words">
+                <h1 className="text-[clamp(2.5rem,12vw,4rem)] leading-none text-shade-3 text-shadow-md text-shadow-shade-2 wrap-break-word">
                     {project.name}
                 </h1>
                 <p className="text-lg sm:text-2xl font-light text-shade-2">{project.description}</p>

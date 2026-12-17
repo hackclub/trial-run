@@ -46,3 +46,5 @@ export function summaryLine(p: Project): string {
 }
 
 export const isNegative = (s: Status) => s === "needs_changes" || s === "rejected";
+
+export const EDITABLE_STATUSES: Status[] = ["building", "needs_changes", "upgrading"];

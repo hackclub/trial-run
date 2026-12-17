@@ -1,0 +1,111 @@
+import "server-only";
+import { cache } from "react";
+import { desc, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { hackatimeConnections, hourSnapshots } from "@/db/schema";
+import { HACKATIME_BASE, getHackatimeToken } from "@/lib/hackatime";
+import { getAttachedNames } from "@/lib/hackatime-projects";
+
+export type HourLine = { project: string; seconds: number; aiSeconds: number };
+export type HoursResult = { lines: HourLine[]; totalSeconds: number; aiSeconds: number; cutoff: Date };
+
+export const toHours = (seconds: number) => Math.round((seconds / 3600) * 10) / 10;
+
+async function fetchOne(token: string, name: string, startEpoch: number, endEpoch: number): Promise<HourLine | null> {
+    const url = new URL(`${HACKATIME_BASE}/api/v1/authenticated/project_time`);
+    url.searchParams.set("projects", name);
+    url.searchParams.set("start_date", String(startEpoch));
+    url.searchParams.set("end_date", String(endEpoch));
+
+    try {
+        const res = await fetch(url, {
+            headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store",
+            signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) {
+            console.error("hackatime project-time failed", res.status, name);
+            return null;
+        }
+        const data = (await res.json()) as { total_seconds?: number; ai_seconds?: number };
+        return {
+            project: name,
+            seconds: Math.max(0, Math.round(Number(data.total_seconds) || 0)),
+            aiSeconds: Math.max(0, Math.round(Number(data.ai_seconds) || 0)),
+        };
+    } catch (err) {
+        console.error("hackatime project-time threw", name, err);
+        return null;
+    }
+}
+
+export async function computeHours(userId: string, names: string[]): Promise<HoursResult | null> {
+    const cutoff = new Date();
+    if (names.length === 0) return { lines: [], totalSeconds: 0, aiSeconds: 0, cutoff };
+
+    const token = await getHackatimeToken(userId);
+    const start = process.env.HOURS_START_DATE;
+    if (!token || !start) return null;
+
+    const startEpoch = Math.floor(new Date(start).getTime() / 1000);
+    const endEpoch = Math.floor(cutoff.getTime() / 1000);
+    if (!Number.isFinite(startEpoch) || endEpoch <= startEpoch) return { lines: [], totalSeconds: 0, aiSeconds: 0, cutoff };
+
+    const results = await Promise.all(names.map((n) => fetchOne(token, n, startEpoch, endEpoch)));
+    if (results.some((r) => r === null)) return null;
+
+    const lines = results as HourLine[];
+    return {
+        lines,
+        totalSeconds: lines.reduce((s, l) => s + l.seconds, 0),
+        aiSeconds: lines.reduce((s, l) => s + l.aiSeconds, 0),
+        cutoff,
+    };
+}
+
+export async function getLatestSnapshot(projectId: number) {
+    const [row] = await db
+        .select()
+        .from(hourSnapshots)
+        .where(eq(hourSnapshots.projectId, projectId))
+        .orderBy(desc(hourSnapshots.takenAt))
+        .limit(1);
+    return row ?? null;
+}
+
+export const getProjectHours = cache(
+    async (userId: string, projectId: number, editable: boolean): Promise<number | null> => {
+        if (!editable) {
+            const snap = await getLatestSnapshot(projectId);
+            if (snap) return toHours(snap.totalSeconds);
+        }
+        const live = await computeHours(userId, await getAttachedNames(projectId));
+        return live ? toHours(live.totalSeconds) : null;
+    }
+);
+
+export async function takeSnapshot(
+    userId: string,
+    projectId: number,
+    kind: "first" | "final"
+): Promise<{ ok: true; totalSeconds: number } | { ok: false; error: string }> {
+    const [conn] = await db
+        .select({ hackatimeUserId: hackatimeConnections.hackatimeUserId })
+        .from(hackatimeConnections)
+        .where(eq(hackatimeConnections.userId, userId))
+        .limit(1);
+    if (!conn) return { ok: false, error: "Link Hackatime first." };
+
+    const result = await computeHours(userId, await getAttachedNames(projectId));
+    if (!result) return { ok: false, error: "couldnt reach hackatime. try again" };
+
+    await db.insert(hourSnapshots).values({
+        projectId,
+        kind,
+        hackatimeUserId: conn.hackatimeUserId,
+        cutoffAt: result.cutoff,
+        totalSeconds: result.totalSeconds,
+        breakdown: result.lines.map((l) => ({ project: l.project, seconds: l.seconds })),
+    });
+    return { ok: true, totalSeconds: result.totalSeconds };
+}

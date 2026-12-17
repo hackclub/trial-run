@@ -4,9 +4,10 @@ import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { projects } from "@/db/schema";
 import { getSession } from "@/lib/session";
+import { resolveSelection, setAttachments } from "@/lib/hackatime-projects";
 
 export type FormState = {
-    errors?: Partial<Record<"name" | "description" | "repoUrl" | "demoUrl" | "form", string>>;
+    errors?: Partial<Record<"name" | "description" | "repoUrl" | "demoUrl" | "hackatime" | "form", string>>;
     values?: Record<string, string>;
 };
 
@@ -40,6 +41,9 @@ export async function createProject(_prev: FormState, formData: FormData): Promi
     const demo = httpUrl(values.demoUrl);
     if (!demo || demo.length > 300) errors.demoUrl = "Enter a valid link starting with https://";
 
+    const sel = await resolveSelection(user.id, formData.getAll("hackatime").map(String));
+    if (!sel.ok) errors.hackatime = sel.error;
+
     if (Object.keys(errors).length > 0) return { errors, values };
 
     let id: number;
@@ -58,6 +62,12 @@ export async function createProject(_prev: FormState, formData: FormData): Promi
     } catch (err) {
         console.error("create project failed", err);
         return { errors: { form: "Something went wrong. Try again." }, values };
+    }
+
+    try {
+        await setAttachments(user.id, id, sel.ok ? sel.names : []);
+    } catch (err) {
+        console.error("attach hackatime projects failed", err);
     }
 
     redirect(`/dashboard/projects/${id}`);
