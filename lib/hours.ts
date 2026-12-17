@@ -1,5 +1,5 @@
 import "server-only";
-import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { hackatimeConnections, hourSnapshots } from "@/db/schema";
@@ -87,16 +87,31 @@ export async function getLatestSnapshot(projectId: number) {
     return row ?? null;
 }
 
-export const getProjectHours = cache(
-    async (userId: string, projectId: number, editable: boolean): Promise<number | null> => {
-        if (!editable) {
-            const snap = await getLatestSnapshot(projectId);
-            if (snap) return toHours(snap.totalSeconds);
-        }
-        const live = await computeHours(userId, await getAttachedNames(projectId));
-        return live ? toHours(live.totalSeconds) : null;
+async function liveSeconds(userId: string, projectId: number): Promise<number> {
+    "use cache";
+    cacheLife({ stale: 60, revalidate: 60, expire: 300 });
+    cacheTag(`hours-${projectId}`);
+
+    const live = await computeHours(userId, await getAttachedNames(projectId));
+    if (!live) throw new Error("hackatime unavailable");
+    return live.totalSeconds;
+}
+
+export async function getProjectHours(
+    userId: string,
+    projectId: number,
+    editable: boolean
+): Promise<number | null> {
+    if (!editable) {
+        const snap = await getLatestSnapshot(projectId);
+        if (snap) return toHours(snap.totalSeconds);
     }
-);
+    try {
+        return toHours(await liveSeconds(userId, projectId));
+    } catch {
+        return null;
+    }
+}
 
 export async function takeSnapshot(
     userId: string,

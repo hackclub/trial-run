@@ -1,6 +1,4 @@
 'use server'
-
-import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
@@ -9,6 +7,7 @@ import { getSession } from "@/lib/session";
 import { EDITABLE_STATUSES } from "@/lib/project-status";
 import { resolveSelection, setAttachments } from "@/lib/hackatime-projects";
 import { submitForReview } from "@/lib/project-flow";
+import { revalidatePath, updateTag } from "next/cache";
 
 const GENERIC = "Something went wrong. Please try again.";
 
@@ -38,6 +37,7 @@ export async function saveHackatimeProjects(
         if (!sel.ok) return { error: sel.error };
 
         await setAttachments(user.id, projectId, sel.names);
+        updateTag(`hours-${projectId}`);
     } catch (err) {
         console.error("saveHackatimeProjects failed", err);
         return { error: GENERIC };

@@ -3,6 +3,9 @@ import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { projects, type ProjectStatus } from "@/db/schema";
 
+import { EDITABLE_STATUSES, isNegative } from "@/lib/project-status";
+import { getLatestSnapshot, getProjectHours, toHours } from "@/lib/hours";
+
 export const HUNT_TARGET = 5;
 
 export type Status = ProjectStatus;
@@ -17,7 +20,7 @@ export type Project = {
     name: string;
     description: string;
     status: Status;
-    hours: number;
+    hours: number | null;
     huntsGiven: number;
     suggestionsReceived: number;
     rejection?: Rejection;
@@ -34,19 +37,20 @@ export type ProjectView =
 
 type Row = typeof projects.$inferSelect;
 
-// Placeholders: hours = item 9, hunts and suggestions = the hunt tier
-const stats = { hours: 0, huntsGiven: 0, suggestionsReceived: 0 };
+const huntStats = { huntsGiven: 0, suggestionsReceived: 0 };
 
-function toProject(r: Row): Project {
+function toProject(r: Row, hours: number | null): Project {
     return {
         id: r.id,
         name: r.name,
         description: r.description,
         status: r.status,
-        ...stats,
-        rejection: r.reviewStage
-            ? { from: r.reviewStage, reason: r.reviewReason ?? "No reason was given." }
-            : undefined,
+        hours,
+        ...huntStats,
+        rejection:
+            isNegative(r.status) && r.reviewStage
+                ? { from: r.reviewStage, reason: r.reviewReason ?? "No reason was given." }
+                : undefined,
     };
 }
 
@@ -56,7 +60,12 @@ export async function getProjects(ownerId: string): Promise<Project[]> {
         .from(projects)
         .where(eq(projects.ownerId, ownerId))
         .orderBy(desc(projects.createdAt));
-    return rows.map(toProject);
+
+    const hoursList = await Promise.all(
+        rows.map((r) => getProjectHours(ownerId, r.id, EDITABLE_STATUSES.includes(r.status)))
+    );
+
+    return rows.map((r, i) => toProject(r, hoursList[i]));
 }
 
 function parseId(raw: string): number | null {
@@ -72,10 +81,18 @@ export async function getProject(viewerId: string, rawId: string): Promise<Proje
     const [row] = await db.select().from(projects).where(eq(projects.id, id)).limit(1);
     if (!row) return null;
 
-    if (row.ownerId === viewerId) return { isOwner: true, project: toProject(row) };
+    if (row.ownerId === viewerId) return { isOwner: true, project: toProject(row, null) };
+
+    const snap = await getLatestSnapshot(id);
 
     return {
         isOwner: false,
-        project: { id: row.id, name: row.name, description: row.description, ...stats },
+        project: {
+            id: row.id,
+            name: row.name,
+            description: row.description,
+            hours: snap ? toHours(snap.totalSeconds) : null,
+            ...huntStats,
+        },
     };
 }

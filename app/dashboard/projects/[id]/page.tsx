@@ -10,8 +10,8 @@ import PublicProjectView from "./public-project-view";
 
 import { getAttachedNames, getPickerData } from "@/lib/hackatime-projects";
 import HackatimeSection from "./hackatime-section";
-import { getProjectHours } from "@/lib/hours";
 import SubmitButton from "./submit-button";
+import HoursStat from "./hours-stat";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -25,9 +25,10 @@ async function ProjectContent({ params }: Props) {
     if (!view.isOwner) return <PublicProjectView project={view.project} />;
 
     const baseProject = view.project;
+
+    const project = view.project;
     const editable = EDITABLE_STATUSES.includes(baseProject.status);
-    const liveHours = await getProjectHours(user.id, baseProject.id, editable);
-    const project = { ...baseProject, hours: liveHours ?? 0 };
+
 
     const current = stepIndex(project);
 
@@ -100,7 +101,11 @@ async function ProjectContent({ params }: Props) {
                 <section className="flex items-center gap-4 rounded-3xl bg-shade-3 p-5 text-shade-1">
                     <Clock size={36} />
                     <div>
-                        <p className="text-3xl font-black">{project.hours}h</p>
+                        <p className="text-3xl font-black">
+                            <Suspense fallback={<span className="opacity-50">…</span>}>
+                                <HoursStat userId={user.id} projectId={project.id} editable={editable} />
+                            </Suspense>
+                        </p>
                         <p className="text-sm sm:text-base">Time tracked</p>
                     </div>
                 </section>
