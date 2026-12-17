@@ -1,0 +1,1 @@
+ALTER TABLE "projects" ADD CONSTRAINT "stage_required_when_negative" CHECK ("projects"."status" NOT IN ('needs_changes', 'rejected') OR "projects"."review_stage" IS NOT NULL);

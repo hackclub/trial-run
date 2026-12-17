@@ -89,6 +89,10 @@ export const projects = pgTable(
             "projects_status_check",
             sql`${t.status} in (${sql.raw(projectStatuses.map((s) => `'${s}'`).join(","))})`
         ),
+        check(
+            "stage_required_when_negative",
+            sql`${t.status} NOT IN ('needs_changes', 'rejected') OR ${t.reviewStage} IS NOT NULL`
+        ),
     ]
 );
 

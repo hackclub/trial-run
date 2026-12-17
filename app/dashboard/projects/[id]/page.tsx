@@ -11,6 +11,7 @@ import PublicProjectView from "./public-project-view";
 import { getAttachedNames, getPickerData } from "@/lib/hackatime-projects";
 import HackatimeSection from "./hackatime-section";
 import { getProjectHours } from "@/lib/hours";
+import SubmitButton from "./submit-button";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -41,12 +42,23 @@ async function ProjectContent({ params }: Props) {
     return (
         <main className="mx-auto w-full max-w-5xl flex flex-col gap-6 sm:gap-8">
 
-            <header className="flex flex-col items-start gap-3">
-                <h1 className="text-[clamp(2.5rem,12vw,4rem)] leading-none text-shade-3 text-shadow-md text-shadow-shade-2 wrap-break-word">
-                    {project.name}
-                </h1>
-                <p className="text-lg sm:text-2xl font-light text-shade-2">{project.description}</p>
+            <header className="flex items-baseline justify-between">
+                <div>
+                    <h1 className="text-[clamp(2.5rem,12vw,4rem)] leading-none text-shade-3 text-shadow-md text-shadow-shade-2 wrap-break-word">
+                        {project.name}
+                    </h1>
+                    <p className="text-lg sm:text-2xl font-light text-shade-2">{project.description}</p>
+                </div>
+                {editable && (
+                    <Link
+                        href={`/dashboard/projects/${project.id}/edit`}
+                        className="rounded-2xl border-2 border-shade-2 px-4 py-1.5 text-shade-2 text-2xl transition-transform hover:-translate-y-1"
+                    >
+                        Edit
+                    </Link>
+                )}
             </header>
+
 
             <section className="rounded-3xl border-2 border-shade-2 bg-shade-1 p-4 sm:p-6 text-shade-2">
                 <ol className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
@@ -112,7 +124,6 @@ async function ProjectContent({ params }: Props) {
 }
 
 
-
 function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }) {
     const title = "text-2xl sm:text-3xl font-bold";
     const text = "text-base sm:text-lg";
@@ -125,7 +136,7 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                     <p className={text}>
                         Submit when your project is ready!
                     </p>
-                    <button type="button" className={btn}>Ship for review</button>
+                    <SubmitButton projectId={p.id} label="Ship" />
                 </>
             );
 
@@ -150,12 +161,7 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                         <p className={`min-w-0 flex-1 rounded-2xl p-4 ${text} ${inset}`}>
                             {p.rejection?.reason ?? "No reason was given."}
                         </p>
-                        <button
-                            type="button"
-                            className={btn}
-                        >
-                            {first ? "Resubmit" : "Resubmit"}
-                        </button>
+                        <SubmitButton projectId={p.id} label="Resubmit" />
                     </div>
                 </>
             );
@@ -198,7 +204,6 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                     </div>
                     <div className="flex flex-wrap gap-3">
                         <Link href="/dashboard/hunt" className={btn}>Go hunting</Link>
-                        <button type="button" disabled={!ready} className={btn}>Start upgrading</button>
                     </div>
                 </>
             );
@@ -212,7 +217,7 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                         Apply the suggestions you liked most, then send it back for final review. You have{" "}
                         {p.suggestionsReceived} to choose from.
                     </p>
-                    <button type="button" className={btn}>Ship (final review)</button>
+                    <SubmitButton projectId={p.id} label="Submit for final review" />
                 </>
             );
 
