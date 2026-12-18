@@ -225,7 +225,7 @@ export default function HomePage() {
             <h2 className="text-shade-3 text-lg">made with love</h2>
             <h2 className="text-shade-3 text-lg">for Hack Club</h2>
 
-            <h2 className="text-shade-2 text-sm">by coolcream, sponsored by Josias</h2>
+            <h2 className="text-shade-2 text-sm">by coolcream</h2>
 
           </div>
           <div className="flex flex-col items-center gap-2">
