@@ -78,6 +78,7 @@ export const projects = pgTable(
         reviewStage: text("review_stage").$type<"first_review" | "final_review">(),
         reviewReason: text("review_reason"),
         isDuplicateRepo: boolean("is_duplicate_repo").notNull().default(false),
+        eligibilityConfirmedAt: timestamp("eligibility_confirmed_at", { withTimezone: true }),
         duplicateJustification: text("duplicate_justification"),
         createdAt: utc("created_at").notNull().defaultNow(),
         submittedAt: utc("submitted_at"),

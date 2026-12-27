@@ -29,6 +29,13 @@
       "when": 1798338286938,
       "tag": "0003_numerous_marrow",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798338989355,
+      "tag": "0004_pale_cloak",
+      "breakpoints": true
     }
   ]
 }

@@ -6,12 +6,13 @@ import { getAttachedNames } from "@/lib/hackatime-projects";
 import { computeHours, takeSnapshot, toHours } from "@/lib/hours";
 import { stat } from "fs";
 import { getRequirements } from "./requirements";
+import { checkLink } from "@/lib/link-check";
 
 export const MIN_SUBMIT_HOURS = Number(process.env.MIN_SUBMIT_HOURS ?? 2);
 
 type Target = { to: "first_review" | "final_review"; kind: "first" | "final" };
 
-function targetFor(status: string, stage: string | null): Target | null {
+export function targetFor(status: string, stage: string | null): Target | null {
     if (status === "building") return { to: "first_review", kind: "first" };
     if (status === "upgrading") return { to: "final_review", kind: "final" };
     if (status === "needs_changes") {
@@ -21,10 +22,7 @@ function targetFor(status: string, stage: string | null): Target | null {
     return null;
 }
 
-export async function submitForReview(
-    userId: string,
-    projectId: number
-): Promise<{ ok: true } | { ok: false; error: string }> {
+export async function submitForReview(userId: string, projectId: number, eligible: boolean): Promise<{ ok: true } | { ok: false; error: string }> {
     const [p] = await db
         .select()
         .from(projects)
@@ -44,6 +42,8 @@ export async function submitForReview(
         };
     }
 
+    if (!eligible) return { ok: false, error: "Please confirm your eligibility first." };
+
     const req = await getRequirements(userId);
     if (!req.ok) return { ok: false, error: req.missing[0] };
 
@@ -51,6 +51,13 @@ export async function submitForReview(
     if (!p.repoUrl || !p.demoUrl) {
         return { ok: false, error: "add a repository link and a demo link before shipped" };
     }
+
+    const [repoOk, demoOk] = await Promise.all([
+        checkLink(p.repoUrl, "repository"),
+        checkLink(p.demoUrl, "demo"),
+    ]);
+    if (!repoOk.ok) return repoOk;
+    if (!demoOk.ok) return demoOk;
 
     const names = await getAttachedNames(projectId);
     if (names.length === 0) return { ok: false, error: "attach at least one hackatime project first" };
@@ -76,6 +83,7 @@ export async function submitForReview(
             reviewStage: target.to,
             reviewReason: null,
             submittedAt: new Date(),
+            eligibilityConfirmedAt: new Date(),
         })
         .where(and(eq(projects.id, projectId), eq(projects.ownerId, userId), eq(projects.status, p.status)))
         .returning({ id: projects.id });

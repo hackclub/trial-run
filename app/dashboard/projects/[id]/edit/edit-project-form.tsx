@@ -28,8 +28,8 @@ export default function EditProjectForm({ projectId, defaults }: { projectId: nu
             <Field label="Name" error={e.name}>
                 <input name="name" defaultValue={defaults.name} maxLength={40} className={input} />
             </Field>
-            <Field label="Description" error={e.description}>
-                <textarea name="description" defaultValue={defaults.description} maxLength={140} rows={3} className={input} />
+            <Field label="Description: what you built and its technical features" error={e.description}>
+                <textarea name="description" defaultValue={defaults.description} maxLength={600} rows={6} className={input} />
             </Field>
             <Field label="Repository link" error={e.repoUrl}>
                 <input name="repoUrl" defaultValue={defaults.repoUrl} placeholder="https://" className={input} />

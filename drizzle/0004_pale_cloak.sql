@@ -1,0 +1,1 @@
+ALTER TABLE "projects" ADD COLUMN "eligibility_confirmed_at" timestamp with time zone;

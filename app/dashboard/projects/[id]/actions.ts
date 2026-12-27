@@ -47,12 +47,16 @@ export async function saveHackatimeProjects(
     return { saved: true };
 }
 
-export async function submitProject(projectId: number, _prev: SubmitState): Promise<SubmitState> {
+export async function submitProject(
+    projectId: number,
+    _prev: SubmitState,
+    formData: FormData
+): Promise<SubmitState> {
     const user = await getSession();
     if (!user) redirect("/api/auth/login");
 
     try {
-        const res = await submitForReview(user.id, projectId);
+        const res = await submitForReview(user.id, projectId, formData.get("eligible") === "on");
         if (!res.ok) return { error: res.error };
     } catch (err) {
         console.error("submitProject failed", err);
@@ -61,5 +65,5 @@ export async function submitProject(projectId: number, _prev: SubmitState): Prom
 
     revalidatePath(`/dashboard/projects/${projectId}`);
     revalidatePath("/dashboard/projects");
-    return {};
+    redirect(`/dashboard/projects/${projectId}`);
 }

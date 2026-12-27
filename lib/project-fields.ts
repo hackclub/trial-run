@@ -1,4 +1,6 @@
-export type FieldErrors = Partial<Record<"name" | "description" | "repoUrl" | "demoUrl" | "form", string>>;
+export type FieldErrors = Partial<
+    Record<"name" | "description" | "repoUrl" | "demoUrl" | "hackatime" | "form", string>
+>;
 
 export type CleanFields = {
     name: string;
@@ -28,8 +30,8 @@ export function validateFields(formData: FormData): { ok: true; data: CleanField
     if (!name) errors.name = "give your project a name.";
     else if (name.length > 200) errors.name = "keep the name under 200ss characters.";
 
-    if (!description) errors.description = "add a short description.";
-    else if (description.length > 140) errors.description = "Keep the description under 250 characters.";
+    if (!description) errors.description = "Describe what you built and its main technical features";
+    else if (description.length > 600) errors.description = "Keep the description under 600 characters.";
 
     const repo = cleanUrl(String(formData.get("repoUrl") ?? ""));
     if (repo.error) errors.repoUrl = repo.error;

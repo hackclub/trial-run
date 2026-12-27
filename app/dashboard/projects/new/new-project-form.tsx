@@ -41,7 +41,7 @@ export default function NewProjectForm({ picker }: { picker: PickerData }) {
             </Field>
 
             <Field label="Description" error={e.description}>
-                <textarea name="description" required rows={4} maxLength={140} defaultValue={v.description} placeholder="What are you building?" className={`${input} resize-none`} />
+                <textarea name="description" required rows={6} maxLength={600} defaultValue={v.description} placeholder="What are you building?" className={`${input} resize-none`} />
             </Field>
 
             <Field label="Repository URL" hint="Reviewers need to be able to open your code." error={e.repoUrl}>

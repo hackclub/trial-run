@@ -10,9 +10,7 @@ import PublicProjectView from "./public-project-view";
 
 import { getAttachedNames, getPickerData } from "@/lib/hackatime-projects";
 import HackatimeSection from "./hackatime-section";
-import SubmitButton from "./submit-button";
 import HoursStat from "./hours-stat";
-import RequirementsNotice from "./requirements-notice";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -60,11 +58,7 @@ async function ProjectContent({ params }: Props) {
                     </Link>
                 )}
             </header>
-            {editable && (
-                <Suspense fallback={null}>
-                    <RequirementsNotice userId={user.id} />
-                </Suspense>
-            )}
+
             <section className="rounded-3xl border-2 border-shade-2 bg-shade-1 p-4 sm:p-6 text-shade-2">
 
                 <ol className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
@@ -141,13 +135,20 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
     switch (p.status) {
         case "building":
             return (
-                <>
-                    <h2 className={title}>Keep working</h2>
-                    <p className={text}>
-                        Submit when your project is ready!
-                    </p>
-                    <SubmitButton projectId={p.id} label="Ship" />
-                </>
+                <div className="flex items-center justify-between">
+                    <div className="flex flex-col items-start gap-2">
+                        <h2 className={title}>Keep working</h2>
+                        <p className={text}>
+                            Submit when your project is ready!
+                        </p>
+                    </div>
+                    <Link
+                        href={`/dashboard/projects/${p.id}/submit`}
+                        className="rounded-2xl bg-shade-1 px-5 py-2 text-lg text-shade-2 transition-transform hover:-translate-y-1"
+                    >
+                        Ship Project
+                    </Link>
+                </div>
             );
 
         case "first_review":
@@ -171,7 +172,12 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                         <p className={`min-w-0 flex-1 rounded-2xl p-4 ${text} ${inset}`}>
                             {p.rejection?.reason ?? "No reason was given."}
                         </p>
-                        <SubmitButton projectId={p.id} label="Resubmit" />
+                        <Link
+                            href={`/dashboard/projects/${p.id}/submit`}
+                            className="rounded-2xl bg-shade-1 px-5 py-2 text-lg text-shade-2 transition-transform hover:-translate-y-1"
+                        >
+                            Submit
+                        </Link>
                     </div>
                 </>
             );
@@ -192,10 +198,17 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
             const ready = huntComplete(p);
             return (
                 <>
-                    <h2 className={title}>Time to hunt</h2>
-                    <p className={text}>
-                        Hunt {HUNT_TARGET} other projects and collect {HUNT_TARGET} suggestions on yours to move on.
-                    </p>
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="flex flex-col items-start">
+                            <h2 className={title}>Time to hunt</h2>
+                            <p className={text}>
+                                Hunt {HUNT_TARGET} other projects and collect {HUNT_TARGET} suggestions on yours to move on.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                            <Link href="/dashboard/hunt" className={btn}>Go hunting</Link>
+                        </div>
+                    </div>
                     <div className={`flex flex-col gap-3 rounded-2xl p-4 ${inset}`}>
                         <div className="flex items-center justify-between gap-4">
                             <span>Projects you have hunted</span>
@@ -212,23 +225,28 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                             </span>
                         </div>
                     </div>
-                    <div className="flex flex-wrap gap-3">
-                        <Link href="/dashboard/hunt" className={btn}>Go hunting</Link>
-                    </div>
+
                 </>
             );
         }
 
         case "upgrading":
             return (
-                <>
-                    <h2 className={title}>Upgrade it</h2>
-                    <p className={text}>
-                        Apply the suggestions you liked most, then send it back for final review. You have{" "}
-                        {p.suggestionsReceived} to choose from.
-                    </p>
-                    <SubmitButton projectId={p.id} label="Submit for final review" />
-                </>
+                <div className="flex items-center justify-between">
+                    <div className="flex flex-col items-start gap-2 max-w-[70%]">
+                        <h2 className={title}>Upgrade it</h2>
+                        <p className={text}>
+                            Apply the suggestions you liked most, then send it back for final review. You have {" "}
+                            {p.suggestionsReceived} to choose from.
+                        </p>
+                    </div>
+                    <Link
+                        href={`/dashboard/projects/${p.id}/submit`}
+                        className="rounded-2xl bg-shade-1 px-5 py-2 text-lg text-shade-2 transition-transform hover:-translate-y-1"
+                    >
+                        Ship Project
+                    </Link>
+                </div>
             );
 
         case "final_review":
