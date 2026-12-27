@@ -5,6 +5,7 @@ import { projects } from "@/db/schema";
 import { getAttachedNames } from "@/lib/hackatime-projects";
 import { computeHours, takeSnapshot, toHours } from "@/lib/hours";
 import { stat } from "fs";
+import { getRequirements } from "./requirements";
 
 export const MIN_SUBMIT_HOURS = Number(process.env.MIN_SUBMIT_HOURS ?? 2);
 
@@ -42,6 +43,9 @@ export async function submitForReview(
                     : "This project cannot be submitted right now.",
         };
     }
+
+    const req = await getRequirements(userId);
+    if (!req.ok) return { ok: false, error: req.missing[0] };
 
 
     if (!p.repoUrl || !p.demoUrl) {

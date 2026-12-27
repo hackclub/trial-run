@@ -44,6 +44,10 @@ export const users = pgTable("users", {
     role: text("role").notNull().default("user"),
     createdAt: utc("created_at").notNull().defaultNow(),
     lastLoginAt: utc("last_login_at").notNull().defaultNow(),
+    verificationStatus: text("verification_status"),
+    yswsEligible: boolean("ysws_eligible"),
+    personalLinkedAt: timestamp("personal_linked_at", { withTimezone: true }),
+    phone: text("phone"),
 });
 
 export const hackatimeConnections = pgTable("hackatime_connections", {

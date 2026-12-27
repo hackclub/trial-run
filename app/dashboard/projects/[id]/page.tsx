@@ -12,6 +12,7 @@ import { getAttachedNames, getPickerData } from "@/lib/hackatime-projects";
 import HackatimeSection from "./hackatime-section";
 import SubmitButton from "./submit-button";
 import HoursStat from "./hours-stat";
+import RequirementsNotice from "./requirements-notice";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -59,9 +60,13 @@ async function ProjectContent({ params }: Props) {
                     </Link>
                 )}
             </header>
-
-
+            {editable && (
+                <Suspense fallback={null}>
+                    <RequirementsNotice userId={user.id} />
+                </Suspense>
+            )}
             <section className="rounded-3xl border-2 border-shade-2 bg-shade-1 p-4 sm:p-6 text-shade-2">
+
                 <ol className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
                     {steps.map((label, i) => {
                         const isCurrent = i === current;

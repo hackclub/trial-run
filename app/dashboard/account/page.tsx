@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Link2, Unlink, LogOut } from "lucide-react";
 import { getSession } from "@/lib/session";
 import { getHackatimeStatus } from "@/lib/hackatime";
+import PersonalCard from "./personal-card";
 
 
 async function AccountContent() {
@@ -89,6 +90,9 @@ async function AccountContent() {
                     </form>
                 </section>
             </div>
+            <Suspense fallback={null}>
+                <PersonalCard userId={user.id} />
+            </Suspense>
         </main>
     )
 }

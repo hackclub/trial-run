@@ -15,6 +15,20 @@
       "when": 1797510112360,
       "tag": "0001_massive_quasar",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798337061835,
+      "tag": "0002_wide_stark_industries",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798338286938,
+      "tag": "0003_numerous_marrow",
+      "breakpoints": true
     }
   ]
 }

@@ -50,6 +50,8 @@ export async function GET(req: NextRequest) {
                 lastName: identity.last_name ?? null,
                 email: identity.primary_email ?? null,
                 slackId: identity.slack_id ?? null,
+                verificationStatus: identity.verification_status ?? null,
+                yswsEligible: typeof identity.ysws_eligible === "boolean" ? identity.ysws_eligible : null,
             })
             .onConflictDoUpdate({
                 target: users.id,
@@ -59,6 +61,8 @@ export async function GET(req: NextRequest) {
                     email: identity.primary_email ?? null,
                     slackId: identity.slack_id ?? null,
                     lastLoginAt: new Date(),
+                    verificationStatus: identity.verification_status ?? null,
+                    yswsEligible: typeof identity.ysws_eligible === "boolean" ? identity.ysws_eligible : null,
                 },
             });
     } catch (err) {
