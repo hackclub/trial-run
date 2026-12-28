@@ -5,15 +5,14 @@ import { redirect } from "next/navigation";
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { projects } from "@/db/schema";
-import { getSession } from "@/lib/session";
 import { EDITABLE_STATUSES } from "@/lib/project-status";
 import { validateFields, type FieldErrors } from "@/lib/project-fields";
+import { requireUser } from "@/lib/dash-access";
 
 export type EditState = { errors?: FieldErrors };
 
 export async function updateProject(projectId: number, _prev: EditState, formData: FormData): Promise<EditState> {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
     const parsed = validateFields(formData);
     if (!parsed.ok) return { errors: parsed.errors };

@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useActionState } from "react";
 import Link from "next/link";
-import { createProject, type FormState } from "./actions";
+import { createProject, type FormState, type FormValues } from "./actions";
 
 import HackatimeTags from "@/app/_components/hackatime-tags";
 import type { PickerData } from "@/lib/hackatime-projects";
@@ -28,7 +28,7 @@ function Field({ label, hint, error, children }: { label: string; hint?: string;
 export default function NewProjectForm({ picker }: { picker: PickerData }) {
     const [state, action, pending] = useActionState(createProject, {} as FormState);
     const e = state.errors ?? {};
-    const v = state.values ?? {};
+    const v: Partial<FormValues> = state.values ?? {};
 
     return (
         <form action={action} className="flex flex-col gap-5 pb-4">
@@ -41,7 +41,7 @@ export default function NewProjectForm({ picker }: { picker: PickerData }) {
             </Field>
 
             <Field label="Description" error={e.description}>
-                <textarea name="description" required rows={6} maxLength={600} defaultValue={v.description} placeholder="What are you building?" className={`${input} resize-none`} />
+                <textarea name="description" required rows={6} maxLength={600} defaultValue={v.description} placeholder="What are you building, and what are its main technical features?" className={`${input} resize-none`} />
             </Field>
 
             <Field label="Repository URL" hint="Reviewers need to be able to open your code." error={e.repoUrl}>
@@ -68,7 +68,7 @@ export default function NewProjectForm({ picker }: { picker: PickerData }) {
                     </div>
                 )}
                 <span className="text-sm opacity-70">
-                    Optional for now. you can attach or change them on the project page when you are ready
+                    Optional for now. You can attach or change them on the project page when you are ready.
                 </span>
                 {e.hackatime && <span role="alert" className="text-sm font-bold">{e.hackatime}</span>}
             </fieldset>

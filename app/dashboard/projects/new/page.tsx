@@ -1,15 +1,13 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getSession } from "@/lib/session";
 import NewProjectForm from "./new-project-form";
 import { getPickerData } from "@/lib/hackatime-projects";
+import { requireUser } from "@/lib/dash-access";
 
 
 async function NewProjectContent() {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
     const picker = await getPickerData(user.id);
 

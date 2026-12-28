@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { Check, Clock, Sword, Lightbulb, TriangleAlert } from "lucide-react";
-import { getSession } from "@/lib/session";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { HUNT_TARGET, getProject, type Project } from "@/lib/projects";
 import { huntComplete, isNegative, stepIndex, steps, EDITABLE_STATUSES } from "@/lib/project-status";
 import Pips from "@/app/_components/pips";
@@ -11,12 +10,12 @@ import PublicProjectView from "./public-project-view";
 import { getAttachedNames, getPickerData } from "@/lib/hackatime-projects";
 import HackatimeSection from "./hackatime-section";
 import HoursStat from "./hours-stat";
+import { requireUser } from "@/lib/dash-access";
 
 type Props = { params: Promise<{ id: string }> };
 
 async function ProjectContent({ params }: Props) {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
     const { id } = await params;
     const view = await getProject(user.id, id);

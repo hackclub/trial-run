@@ -1,14 +1,12 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { Link2, Unlink, LogOut } from "lucide-react";
-import { getSession } from "@/lib/session";
 import { getHackatimeStatus } from "@/lib/hackatime";
 import PersonalCard from "./personal-card";
+import { requireUser } from "@/lib/dash-access";
 
 
 async function AccountContent() {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
     const { linked } = await getHackatimeStatus();
     const initial = (user.displayName ?? user.firstName ?? "?").charAt(0).toUpperCase();

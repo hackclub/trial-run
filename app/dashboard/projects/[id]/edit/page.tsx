@@ -3,13 +3,12 @@ import { notFound, redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { projects } from "@/db/schema";
-import { getSession } from "@/lib/session";
 import { EDITABLE_STATUSES } from "@/lib/project-status";
 import EditProjectForm from "./edit-project-form";
+import { requireUser } from "@/lib/dash-access";
 
 async function EditContent({ params }: { params: Promise<{ id: string }> }) {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
     const { id } = await params;
     if (!/^[1-9]\d{0,9}$/.test(id) || Number(id) > 2147483647) notFound();

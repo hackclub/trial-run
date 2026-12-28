@@ -1,16 +1,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { User, ShoppingBag, Blocks, Sword } from "lucide-react";
-import { getSession } from "@/lib/session";
+import { requireUser } from "@/lib/dash-access";
 
 async function DashboardContent({
     searchParams,
 }: {
     searchParams: Promise<{ hackatime?: string }>;
 }) {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
 
     return (
@@ -20,8 +18,6 @@ async function DashboardContent({
                     Trial Run
                 </h1>
                 <p className="text-shade-2 text-lg sm:text-2xl font-light">Welcome! {user.displayName ?? "hacker"}</p>
-
-
             </header>
 
             <nav className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-6 sm:gap-8 lg:gap-12 max-w-6xl w-full">

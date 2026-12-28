@@ -48,6 +48,7 @@ export const users = pgTable("users", {
     yswsEligible: boolean("ysws_eligible"),
     personalLinkedAt: timestamp("personal_linked_at", { withTimezone: true }),
     phone: text("phone"),
+    hasDashAccess: boolean("has_dash_access").notNull().default(false),
 });
 
 export const hackatimeConnections = pgTable("hackatime_connections", {

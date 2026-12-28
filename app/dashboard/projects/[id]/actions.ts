@@ -3,11 +3,11 @@ import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { projects } from "@/db/schema";
-import { getSession } from "@/lib/session";
 import { EDITABLE_STATUSES } from "@/lib/project-status";
 import { resolveSelection, setAttachments } from "@/lib/hackatime-projects";
 import { submitForReview } from "@/lib/project-flow";
 import { revalidatePath, updateTag } from "next/cache";
+import { requireUser } from "@/lib/dash-access";
 
 const GENERIC = "Something went wrong. Please try again.";
 
@@ -19,8 +19,7 @@ export async function saveHackatimeProjects(
     _prev: AttachState,
     formData: FormData
 ): Promise<AttachState> {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
     try {
         const [row] = await db
@@ -52,8 +51,7 @@ export async function submitProject(
     _prev: SubmitState,
     formData: FormData
 ): Promise<SubmitState> {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
     try {
         const res = await submitForReview(user.id, projectId, formData.get("eligible") === "on");

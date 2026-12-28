@@ -52,6 +52,7 @@ export async function GET(req: NextRequest) {
                 slackId: identity.slack_id ?? null,
                 verificationStatus: identity.verification_status ?? null,
                 yswsEligible: typeof identity.ysws_eligible === "boolean" ? identity.ysws_eligible : null,
+                hasDashAccess: process.env.DASHBOARD_LOCKED !== "true",
             })
             .onConflictDoUpdate({
                 target: users.id,

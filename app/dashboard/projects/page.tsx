@@ -1,14 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Plus } from "lucide-react";
-import { getSession } from "@/lib/session";
 import { getProjects } from "@/lib/projects";
 import ProjectCard from "./project-card";
+import { requireUser } from "@/lib/dash-access";
 
 async function ProjectsContent() {
-    const user = await getSession();
-    if (!user) redirect("/api/auth/login");
+    const user = await requireUser();
 
     const projects = await getProjects(user.id);
 

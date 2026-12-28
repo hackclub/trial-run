@@ -2,7 +2,7 @@ import Link from "next/link"
 import { House, User, ShoppingBag, Blocks, Sword } from "lucide-react";
 
 const pill = "rounded-full border-2 border-shade-2 bg-shade-1 p-1";
-const item = "inline-flex h-11 items-center gap-2 rounded-full px-3 sm:px-4 text-base sm:text-lg text-shade-2 hover:bg-shade-2 hover:text-shade-1 transition-colors";
+const item = "inline-flex h-11 items-center justify-center gap-2 rounded-full px-2 text-base sm:text-xl text-shade-2 hover:bg-shade-2 hover:text-shade-1 transition-colors";
 
 export default function DashboardNav() {
     return (
@@ -18,7 +18,7 @@ export default function DashboardNav() {
                 </div>
             </div>
 
-            <div className={`${pill} flex items-center gap-1`}>
+            <div className={`${pill} grid grid-cols-4 items-center justify-center`}>
                 <Link href="/dashboard/projects" aria-label="Projects" className={item}>
                     <Blocks size={22} />
                     <span className="hidden sm:inline">Projects</span>

@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "has_dash_access" boolean DEFAULT false NOT NULL;
