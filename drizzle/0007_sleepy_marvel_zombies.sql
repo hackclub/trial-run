@@ -1,0 +1,1 @@
+ALTER TABLE "hunt_skips" ADD COLUMN "skipped_at" timestamp with time zone DEFAULT now() NOT NULL;

@@ -33,7 +33,10 @@ export const users = pgTable("users", {
     firstName: text("first_name"),
     lastName: text("last_name"),
     email: text("email"),
+    role: text("role").notNull().default("user"),
     slackId: text("slack_id"),
+    verificationStatus: text("verification_status"),
+    yswsEligible: boolean("ysws_eligible"),
     birthday: date("birthday"),
     addressLine1: text("address_line_1"),
     addressLine2: text("address_line_2"),
@@ -41,15 +44,17 @@ export const users = pgTable("users", {
     state: text("state"),
     country: text("country"),
     zip: text("zip"),
-    role: text("role").notNull().default("user"),
-    createdAt: utc("created_at").notNull().defaultNow(),
-    lastLoginAt: utc("last_login_at").notNull().defaultNow(),
-    verificationStatus: text("verification_status"),
-    yswsEligible: boolean("ysws_eligible"),
-    personalLinkedAt: timestamp("personal_linked_at", { withTimezone: true }),
     phone: text("phone"),
     hasDashAccess: boolean("has_dash_access").notNull().default(false),
-});
+    personalLinkedAt: timestamp("personal_linked_at", { withTimezone: true }),
+    huntCredit: integer("hunt_credit").notNull().default(0),
+    createdAt: utc("created_at").notNull().defaultNow(),
+    lastLoginAt: utc("last_login_at").notNull().defaultNow(),
+},
+    (t) => [
+        check("hunt_credit_not_negative", sql`${t.huntCredit} >= 0`),
+    ]
+);
 
 export const hackatimeConnections = pgTable("hackatime_connections", {
     userId: text("user_id")
@@ -138,3 +143,39 @@ export const hourSnapshots = pgTable(
         check("hour_snapshots_kind_check", sql`${t.kind} in ('first','final')`),
     ]
 );
+
+export const suggestions = pgTable(
+    "suggestions",
+    {
+        id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+        hunterId: text("hunter_id")
+            .notNull()
+            .references(() => users.id, { onDelete: "cascade" }),
+        projectId: integer("project_id")
+            .notNull()
+            .references(() => projects.id, { onDelete: "cascade" }),
+        seeText: text("see_text").notNull(),
+        fixText: text("fix_text").notNull(),
+        helpfulAt: timestamp("helpful_at", { withTimezone: true }),
+        createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [
+        uniqueIndex("one_hunt_per_pair").on(t.hunterId, t.projectId),
+        index("suggestions_project_idx").on(t.projectId),
+        index("suggestions_hunter_idx").on(t.hunterId, t.createdAt),
+    ]
+);
+
+export const huntSkips = pgTable(
+    "hunt_skips",
+    {
+        userId: text("user_id")
+            .notNull()
+            .references(() => users.id, { onDelete: "cascade" }),
+        projectId: integer("project_id")
+            .notNull()
+            .references(() => projects.id, { onDelete: "cascade" }),
+        skippedAt: timestamp("skipped_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [primaryKey({ columns: [t.userId, t.projectId] })]
+)
