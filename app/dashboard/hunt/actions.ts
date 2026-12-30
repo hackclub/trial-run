@@ -6,6 +6,7 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { huntSkips, suggestions, users } from "@/db/schema";
 import { requireUser } from "@/lib/dash-access";
+import { advanceAfterHunt } from "@/lib/hunt-progress";
 import { HUNT } from "@/lib/hunt-config";
 import { canHunt, getSkipStreak, isHuntable } from "@/lib/hunt";
 
@@ -63,6 +64,14 @@ export async function submitHunt(projectId: number, _prev: HuntState, formData: 
         }
         console.error("submitHunt failed", err);
         return { values, errors: { form: "smtg went wrong. plz try again." } };
+    }
+
+    try {
+        const moved = await advanceAfterHunt(user.id, projectId);
+        for (const id of moved) revalidatePath(`/dashboard/projects/${id}`);
+        if (moved.length > 0) revalidatePath("/dashboard/projects");
+    } catch (err) {
+        console.error("advanceAfterHunt failed", err);
     }
 
     revalidatePath("/dashboard/hunt");

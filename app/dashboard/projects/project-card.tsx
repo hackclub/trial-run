@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Clock } from "lucide-react";
 import StatusBadge from "@/app/_components/status-badge";
-import Pips from "@/app/_components/pips";
-import { HUNT_TARGET, type Project } from "@/lib/projects";
+import type { Project } from "@/lib/projects";
+import { HUNT } from "@/lib/hunt-config";
 import { isNegative, summaryLine } from "@/lib/project-status";
 
 export default function ProjectCard({ project: p, index }: { project: Project; index: number }) {
@@ -13,6 +13,8 @@ export default function ProjectCard({ project: p, index }: { project: Project; i
     const badge = rejected
         ? "bg-shade-3 text-shade-1"
         : 'bg-shade-1 text-shade-2';
+
+    const hunts = Math.min(p.huntCredit, HUNT.give);
 
     return (
         <Link
@@ -29,14 +31,8 @@ export default function ProjectCard({ project: p, index }: { project: Project; i
 
                 {p.status === "hunting" ? (
                     <div className="flex flex-col gap-1 text-sm">
-                        <div className="flex items-center justify-between gap-3">
-                            <span>Hunted {p.huntsGiven}/{HUNT_TARGET}</span>
-                            <Pips value={p.huntsGiven} />
-                        </div>
-                        <div className="flex items-center justify-between gap-3">
-                            <span>Received {p.suggestionsReceived}/{HUNT_TARGET}</span>
-                            <Pips value={p.suggestionsReceived} />
-                        </div>
+                        <span>Hunts given: {hunts}/{HUNT.give}</span>
+                        <span>Hunts Received: {p.suggestionsReceived}/{HUNT.receive}</span>
                     </div>
                 ) : (
                     <p className="line-clamp-2 text-sm sm:text-base font-bold">{summaryLine(p)}</p>
@@ -45,7 +41,7 @@ export default function ProjectCard({ project: p, index }: { project: Project; i
 
             <span className="inline-flex items-center gap-1.5">
                 <Clock size={18} />
-                {p.hours}h
+                {p.hours === null ? "--" : `${p.hours}h`}
             </span>
         </Link>
     );

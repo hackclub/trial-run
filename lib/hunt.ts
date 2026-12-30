@@ -78,3 +78,8 @@ export async function getSkipStreak(userId: string) {
         .where(and(eq(huntSkips.userId, userId), last ? gt(huntSkips.skippedAt, last.at) : undefined));
     return n;
 }
+
+export async function countUnhunted(userId: string) {
+    const [{ n }] = await db.select({ n: count() }).from(projects).where(inMyPool(userId));
+    return n;
+}

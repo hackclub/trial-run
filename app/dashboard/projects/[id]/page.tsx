@@ -2,15 +2,17 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Check, Clock, Sword, Lightbulb, TriangleAlert } from "lucide-react";
 import { notFound } from "next/navigation";
-import { HUNT_TARGET, getProject, type Project } from "@/lib/projects";
-import { huntComplete, isNegative, stepIndex, steps, EDITABLE_STATUSES } from "@/lib/project-status";
-import Pips from "@/app/_components/pips";
+import { getProject, type Project } from "@/lib/projects";
+import { isNegative, stepIndex, steps, EDITABLE_STATUSES } from "@/lib/project-status";
 import PublicProjectView from "./public-project-view";
 
 import { getAttachedNames, getPickerData } from "@/lib/hackatime-projects";
 import HackatimeSection from "./hackatime-section";
 import HoursStat from "./hours-stat";
 import { requireUser } from "@/lib/dash-access";
+import HuntingPanel from "./hunting-panel";
+import SuggestionsSection from "./suggestions-section";
+import { HUNT } from "@/lib/hunt-config"
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -93,6 +95,17 @@ async function ProjectContent({ params }: Props) {
             </section>
 
             <StatusPanel project={project} />
+
+            {project.status === "hunting" && (
+                <Suspense fallback={null}>
+                    <HuntingPanel userId={user.id} projectId={project.id} />
+                </Suspense>
+            )}
+
+            <Suspense fallback={null}>
+                <SuggestionsSection projectId={project.id} />
+            </Suspense>
+
             <HackatimeSection projectId={project.id} editable={editable} attached={attached} picker={picker} />
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
@@ -193,41 +206,19 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
                 </>
             );
 
-        case "hunting": {
-            const ready = huntComplete(p);
+        case "hunting":
             return (
-                <>
-                    <div className="flex items-center justify-between mb-4">
-                        <div className="flex flex-col items-start">
-                            <h2 className={title}>Time to hunt</h2>
-                            <p className={text}>
-                                Hunt {HUNT_TARGET} other projects and collect {HUNT_TARGET} suggestions on yours to move on.
-                            </p>
-                        </div>
-                        <div className="flex flex-wrap gap-3">
-                            <Link href="/dashboard/hunt" className={btn}>Go hunting</Link>
-                        </div>
+                <div className="flex items-center justify-between gap-4">
+                    <div className="flex flex-col items-start gap-2">
+                        <h2 className={title}>Time to hunt</h2>
+                        <p className={text}>
+                            Hunt up to {HUNT.give} other projects and collect {HUNT.receive} suggestions on yours. Your
+                            project moves to Upgrading by itself.
+                        </p>
                     </div>
-                    <div className={`flex flex-col gap-3 rounded-2xl p-4 ${inset}`}>
-                        <div className="flex items-center justify-between gap-4">
-                            <span>Projects you have hunted</span>
-                            <span className="inline-flex items-center gap-3 font-bold">
-                                {p.huntsGiven}/{HUNT_TARGET}
-                                <Pips value={p.huntsGiven} />
-                            </span>
-                        </div>
-                        <div className="flex items-center justify-between gap-4">
-                            <span>Suggestions received</span>
-                            <span className="inline-flex items-center gap-3 font-bold">
-                                {p.suggestionsReceived}/{HUNT_TARGET}
-                                <Pips value={p.suggestionsReceived} />
-                            </span>
-                        </div>
-                    </div>
-
-                </>
+                    <Link href="/dashboard/hunt" className={btn}>Go hunting</Link>
+                </div>
             );
-        }
 
         case "upgrading":
             return (
@@ -262,7 +253,9 @@ function PanelBody({ p, btn, inset }: { p: Project; btn: string; inset: string }
             return (
                 <>
                     <h2 className={title}>Approved!</h2>
-                    <p className="text-4xl sm:text-5xl font-black">{p.hours}h awarded</p>
+                    <p className="text-4xl sm:text-5xl font-black">
+                        {p.hours === null ? "Hours awarded" : `${p.hours}h awarded`}
+                    </p>
                     <p className={text}>Your hours are ready to spend!!!!!</p>
                     <Link href="/dashboard/shop" className={btn}>Go to the shop</Link>
                 </>

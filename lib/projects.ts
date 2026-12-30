@@ -1,12 +1,10 @@
 import "server-only";
-import { desc, eq } from "drizzle-orm";
+import { count, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { projects, type ProjectStatus } from "@/db/schema";
+import { projects, suggestions, users, type ProjectStatus } from "@/db/schema";
 
 import { EDITABLE_STATUSES, isNegative } from "@/lib/project-status";
 import { getLatestSnapshot, getProjectHours, toHours } from "@/lib/hours";
-
-export const HUNT_TARGET = 5;
 
 export type Status = ProjectStatus;
 
@@ -23,6 +21,7 @@ export type Project = {
     hours: number | null;
     huntsGiven: number;
     suggestionsReceived: number;
+    huntCredit: number;
     rejection?: Rejection;
 };
 
@@ -37,16 +36,35 @@ export type ProjectView =
 
 type Row = typeof projects.$inferSelect;
 
-const huntStats = { huntsGiven: 0, suggestionsReceived: 0 };
+async function ownerStats(ownerId: string) {
+    const [given, credit] = await Promise.all([
+        db.select({ n: count() }).from(suggestions).where(eq(suggestions.hunterId, ownerId)),
+        db.select({ credit: users.huntCredit }).from(users).where(eq(users.id, ownerId)).limit(1),
+    ]);
+    return { huntsGiven: given[0].n, huntCredit: credit[0]?.credit ?? 0 };
+}
+async function receivedByProject(ids: number[]) {
+    if (ids.length === 0) return new Map<number, number>();
+    const rows = await db
+        .select({ id: suggestions.projectId, n: count() })
+        .from(suggestions)
+        .where(inArray(suggestions.projectId, ids))
+        .groupBy(suggestions.projectId);
+    return new Map(rows.map((r) => [r.id, r.n]));
+}
 
-function toProject(r: Row, hours: number | null): Project {
+function toProject(
+    r: Row,
+    hours: number | null,
+    stats: { huntsGiven: number; huntCredit: number; suggestionsReceived: number }
+): Project {
     return {
         id: r.id,
         name: r.name,
         description: r.description,
         status: r.status,
         hours,
-        ...huntStats,
+        ...stats,
         rejection:
             isNegative(r.status) && r.reviewStage
                 ? { from: r.reviewStage, reason: r.reviewReason ?? "No reason was given." }
@@ -61,11 +79,15 @@ export async function getProjects(ownerId: string): Promise<Project[]> {
         .where(eq(projects.ownerId, ownerId))
         .orderBy(desc(projects.createdAt));
 
-    const hoursList = await Promise.all(
-        rows.map((r) => getProjectHours(ownerId, r.id, EDITABLE_STATUSES.includes(r.status)))
-    );
+    const [hoursList, stats, received] = await Promise.all([
+        Promise.all(rows.map((r) => getProjectHours(ownerId, r.id, EDITABLE_STATUSES.includes(r.status)))),
+        ownerStats(ownerId),
+        receivedByProject(rows.map((r) => r.id)),
+    ]);
 
-    return rows.map((r, i) => toProject(r, hoursList[i]));
+    return rows.map((r, i) =>
+        toProject(r, hoursList[i], { ...stats, suggestionsReceived: received.get(r.id) ?? 0 })
+    );
 }
 
 function parseId(raw: string): number | null {
@@ -81,9 +103,18 @@ export async function getProject(viewerId: string, rawId: string): Promise<Proje
     const [row] = await db.select().from(projects).where(eq(projects.id, id)).limit(1);
     if (!row) return null;
 
-    if (row.ownerId === viewerId) return { isOwner: true, project: toProject(row, null) };
+    const [stats, received, snap] = await Promise.all([
+        ownerStats(row.ownerId),
+        receivedByProject([id]),
+        getLatestSnapshot(id),
+    ]);
+    const suggestionsReceived = received.get(id) ?? 0;
+    const frozenHours = snap ? toHours(snap.totalSeconds) : null;
 
-    const snap = await getLatestSnapshot(id);
+    if (row.ownerId === viewerId) {
+        const hours = EDITABLE_STATUSES.includes(row.status) ? null : frozenHours;
+        return { isOwner: true, project: toProject(row, hours, { ...stats, suggestionsReceived }) };
+    }
 
     return {
         isOwner: false,
@@ -91,8 +122,9 @@ export async function getProject(viewerId: string, rawId: string): Promise<Proje
             id: row.id,
             name: row.name,
             description: row.description,
-            hours: snap ? toHours(snap.totalSeconds) : null,
-            ...huntStats,
+            hours: frozenHours,
+            huntsGiven: stats.huntsGiven,
+            suggestionsReceived,
         },
     };
 }
