@@ -6,6 +6,7 @@ import { projects } from "@/db/schema";
 import { EDITABLE_STATUSES } from "@/lib/project-status";
 import EditProjectForm from "./edit-project-form";
 import { requireUser } from "@/lib/dash-access";
+import ScreenshotField from "./screenshot-field";
 
 async function EditContent({ params }: { params: Promise<{ id: string }> }) {
     const user = await requireUser();
@@ -25,6 +26,7 @@ async function EditContent({ params }: { params: Promise<{ id: string }> }) {
     return (
         <main className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 text-shade-2 sm:py-10">
             <h1 className="text-3xl font-bold sm:text-4xl">Edit project</h1>
+            <ScreenshotField projectId={projectId} url={p.screenshotUrl} />
             <EditProjectForm
                 projectId={projectId}
                 defaults={{

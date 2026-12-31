@@ -79,6 +79,7 @@ export const projects = pgTable(
         repoUrl: text("repo_url").notNull(),
         demoUrl: text("demo_url").notNull(),
         screenshotUrl: text("screenshot_url"),
+        screenshotCdnId: text("screenshot_cdn_id"),
         technicalFeatures: text("technical_features"),
         status: text("status").$type<ProjectStatus>().notNull().default("building"),
         reviewStage: text("review_stage").$type<"first_review" | "final_review">(),
