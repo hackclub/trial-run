@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { requireUser } from "@/lib/dash-access";
 import { HUNT } from "@/lib/hunt-config";
 import { canHunt, getNextTarget, getSkipStreak } from "@/lib/hunt";
@@ -51,6 +52,18 @@ async function HuntContent({ searchParams }: { searchParams: Promise<{ hunted?: 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                     <section className="flex flex-col gap-3 rounded-3xl border-2 border-shade-2 p-6 text-shade-2">
                         <h2 className="text-2xl font-bold sm:text-3xl">{target.name}</h2>
+                        <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-shade-2/10">
+                            {target.screenshotUrl && (
+                                <Image
+                                    src={target.screenshotUrl}
+                                    alt={`${target.name} project screenshot`}
+                                    fill
+                                    unoptimized
+                                    sizes="(max-width: 768px) 100vw, 50vw"
+                                    className="object-contain"
+                                />
+                            )}
+                        </div>
                         <p className="whitespace-pre-line text-base">{target.description}</p>
                         <div className="flex flex-wrap gap-3">
                             {isWeb(target.repoUrl) && (

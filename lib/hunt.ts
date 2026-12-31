@@ -38,6 +38,7 @@ export async function getNextTarget(userId: string) {
             id: projects.id,
             name: projects.name,
             description: projects.description,
+            screenshotUrl: projects.screenshotUrl,
             repoUrl: projects.repoUrl,
             demoUrl: projects.demoUrl,
         })
